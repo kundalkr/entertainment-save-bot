@@ -1,0 +1,108 @@
+import { Context } from 'hono';
+import { changeVideoCaption, copyMessage, deleteMessage, sendMessage } from '../telegram-utilities-functions/api-function';
+import { name_remover, searchAndSendToUser } from '../Other-utilities/other-utilities-functions';
+
+export async function insertTheValue(c: Context) {
+    const update = await c.req.json()
+    const message = update.message
+
+    const chat_Id = message.chat.id
+    const username = message.chat.username
+    const first_name = message.chat.first_name
+    const last_name = message.chat.last_name
+
+    let message_id = 0;
+    const copymessages = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, "-1003782530865", chat_Id, message.message_id);
+
+    if (copymessages.ok != true || !copymessages.result) {
+        await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `not fetching message id`);
+        return c.json({ error: copymessages ?? "Copy failed" }, 502);
+    } else {
+        message_id = copymessages.result.message_id;
+    }
+
+    const file_id = message.video?.file_id || message.audio?.file_id || message.document?.file_id;
+
+    const file_unique_id = message.video?.file_unique_id || message.audio?.file_unique_id || message.document?.file_unique_id;
+
+    const file_name = message.video ? message.video.file_name : message.document?.file_name;
+
+    const caption = message.caption || "no caption";
+
+    const language = message.from.language_code || "no language";
+
+    const file_size = message.video?.file_size || message.audio?.file_size || message.document?.file_size || "null";
+
+    const duration = message.video?.duration || message.audio?.duration || "null";
+
+    const mime_type = message.video?.mime_type || message.audio?.mime_type || message.document?.mime_type || "null";
+
+    const height = message.video?.height || "null";
+
+    const width = message.video?.width || "null";
+
+    const user_detail = await c.env.DB.prepare(`
+    INSERT INTO users (chat_id,username,first_name,last_name,created_at,updated_at) VALUES (?,?,?,?,CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) ON CONFLICT(chat_id) DO UPDATE SET updated_at = CURRENT_TIMESTAMP RETURNING id;`)
+        .bind(chat_Id, username, first_name, last_name).run();
+
+    let movie_details;
+
+    try {
+        movie_details = await c.env.DB.prepare(`
+    INSERT INTO movies (user_id,message_id,file_id,file_unique_id,file_name,caption, language, created_at) VALUES (?,?,?,?,?,?,?, CURRENT_TIMESTAMP)  RETURNING id;`).bind(user_detail.results[0].id, message_id, file_id, file_unique_id, name_remover(file_name), name_remover(caption), language).run();
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+
+        if (msg.includes("UNIQUE constraint failed")) {
+
+            if (msg.includes("movies.file_id")) {
+                await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `already exist: ${file_name}`);
+                await deleteMessage(c.env.TELEGRAM_BOT_TOKEN, "-1003782530865", message_id);
+                return c.json({ error: "file already exists" }, 409);
+            }
+            if (msg.includes("movies.file_unique_id")) {
+                await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `already exist: ${file_name}`);
+                await deleteMessage(c.env.TELEGRAM_BOT_TOKEN, "-1003782530865", message_id);
+                return c.json({ error: "file already exists" }, 409);
+            }
+            return c.json({ error: "Conflict" }, 409);
+        }
+        throw err; // some other error
+    }
+
+    await c.env.DB.prepare(`
+    INSERT INTO video_description (movie_id,file_size,duration,width,height,mime_type) VALUES (?,?,?,?,?,?)`).bind(movie_details.results[0].id, file_size, duration, width, height, mime_type).run();
+
+    await changeVideoCaption(c.env.TELEGRAM_BOT_TOKEN, `${message_id}`, `${name_remover(caption || file_name || "No caption")}`);
+
+    await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `Data inserted successfully for file_id: ${file_name}`);
+
+    return c.json({ message: "Data inserted successfully" }, 200);
+}
+
+export async function findTheMovieFromDatabase(c: Context, value: string) {
+    const EXPIRATION_TTL = 3600;
+    const update = await c.req.json()
+    const message = update.message
+
+    const chat_Id = message.chat.id
+    const search = value.toLowerCase()
+
+    let data = await c.env.entertainmentsavebot_kv_namespace.get(search, { type: 'json' });
+
+    if (data) {
+        await searchAndSendToUser(c, data as any[], chat_Id);
+        return c.json(data)
+    } else {
+        const result = await c.env.DB.prepare(`SELECT message_id, file_name, caption FROM movies WHERE LOWER(file_name) LIKE ? OR LOWER(caption) LIKE ?`).bind(`%${search}%`, `%${search}%`).all()
+        const r = c.json(result.results)
+
+        await searchAndSendToUser(c, result.results, chat_Id);
+
+        await c.env.entertainmentsavebot_kv_namespace.put(`${search}`, `${JSON.stringify(result.results)}`, { expirationTtl: EXPIRATION_TTL });
+
+        return c.json(result.results)
+
+    }
+}
+

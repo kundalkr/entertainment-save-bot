@@ -46,5 +46,19 @@
 			"binding": "telegram_responses",
 			"remote": true
 		}
-	]
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "entertainmentsavebot",
+			"database_id": "44c864a6-95a3-46b4-988d-7c0ef29e0dc7"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "entertainmentsavebot_kv_namespace",
+			"id": "0e52f49f962f4d2b931f68ee153d35fb",
+			"remote": true
+		}
+	],
 }

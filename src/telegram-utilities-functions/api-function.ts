@@ -1,0 +1,100 @@
+type CopyMessageResponse = {
+    ok: boolean;
+    result?: { message_id: number };
+};
+
+export async function sendMessage(BotToken: string, chatId: string, message: string) {
+
+    await fetch(
+        `https://api.telegram.org/bot${BotToken}/sendMessage`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: `You sent: ${message}`
+            })
+        }
+    )
+}
+
+export async function copyMessage(BotToken: string, destinationChatId: string, from_chat_ids: string, message_ids: string) {
+    let messageconfig = await fetch(
+        `https://api.telegram.org/bot${BotToken}/copyMessage`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                chat_id: destinationChatId, // The destination chat where you want to send the copy.
+                from_chat_id: from_chat_ids,  //The source chat containing the original message.
+                message_id: message_ids, //The ID of the message you want to copy.
+            })
+        }
+    )
+    return (await messageconfig.json()) as CopyMessageResponse;
+}
+
+export async function sendMessageWithInlineKeyboard(BotToken: string, arrayOfButton: object[], chatId: string) {
+
+    await fetch(
+        `https://api.telegram.org/bot${BotToken}/sendMessage`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: `for testing purpose`,
+                reply_markup: {
+                    inline_keyboard: arrayOfButton
+                },
+            })
+        }
+    )
+}
+
+export async function deleteMessage(BotToken: string, chatId: string, message_id: number) {
+    await fetch(
+        `https://api.telegram.org/bot${BotToken}/deleteMessage`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                chat_id: chatId,
+                message_id: message_id
+            })
+        }
+    )
+}
+
+
+export async function changeVideoCaption(BotToken:string,message_id:string, caption:string ) {
+    
+    const chatId = "-1003782530865";
+
+    await fetch(
+        `https://api.telegram.org/bot${BotToken}/editMessageCaption`,
+        {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                chat_id: chatId,
+                message_id: `${message_id}`,
+                caption: `${caption}`
+
+            })
+        }
+    )
+
+
+}
+
