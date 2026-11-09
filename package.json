@@ -8,8 +8,8 @@
     "dev": "wrangler dev",
     "start": "wrangler dev",
     "test": "vitest",
-    "cf-typegen": "wrangler types", 
-     "deploy": "./scripts/check-branch.sh && wrangler deploy"
+    "cf-typegen": "wrangler types"
+
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.4.3",
