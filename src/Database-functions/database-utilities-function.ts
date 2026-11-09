@@ -6,10 +6,10 @@ export async function insertTheValue(c: Context) {
     const update = await c.req.json()
     const message = update.message
 
-    const chat_Id = message.chat.id
-    const username = message.chat.username
-    const first_name = message.chat.first_name
-    const last_name = message.chat.last_name
+     const chat_Id = message.chat.id || "no chat id"
+    const username = message.chat.username || "no username"
+    const first_name = message.chat.first_name || "no first name"
+    const last_name = message.chat.last_name || "no last name"
 
     let message_id = 0;
     const copymessages = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, "-1003782530865", chat_Id, message.message_id);
