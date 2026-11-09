@@ -7,6 +7,14 @@ type arrayobject = {
   caption: string;
 };
 
+function formatFileName(str: string): string {
+  const lastDot = str.lastIndexOf(".");
+
+  if (lastDot === -1) return str.replace(/[._]/g, " ");
+
+  return str.slice(0, lastDot).replace(/[._]/g, " ") + str.slice(lastDot);
+}
+
 export async function searchAndSendToUser(c: Context, data: arrayobject[], chatid: string) {
 
   const inlineButtonArray: object[] = []
@@ -18,7 +26,8 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
   await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid)
 }
 
-export function name_remover(name: string) {
+export function name_remover(movie_name: string) {
+ let name = formatFileName(movie_name); 
   return name.replace(/@Graduate_Movies|@Latest_Movies_Reborn|@Graduate_Request|@SBANIME|@SupplyGang30|@Jay_TvMediaa|@MovieBazarClub/g, "").trim().replace(/\s+/g, " ");
 }
 
