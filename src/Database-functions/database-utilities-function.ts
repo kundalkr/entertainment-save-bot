@@ -6,7 +6,7 @@ export async function insertTheValue(c: Context) {
     const update = await c.req.json()
     const message = update.message
 
-     const chat_Id = message.chat.id || "no chat id"
+    const chat_Id = message.chat.id || "no chat id"
     const username = message.chat.username || "no username"
     const first_name = message.chat.first_name || "no first name"
     const last_name = message.chat.last_name || "no last name"
@@ -98,11 +98,12 @@ export async function findTheMovieFromDatabase(c: Context, value: string) {
         const r = c.json(result.results)
 
         await searchAndSendToUser(c, result.results, chat_Id);
-
-        await c.env.entertainmentsavebot_kv_namespace.put(`${search}`, `${JSON.stringify(result.results)}`, { expirationTtl: EXPIRATION_TTL });
-
+        if (result.results.length === 0) {
+            await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `No results found for: ${search}`);
+        } else {
+            await c.env.entertainmentsavebot_kv_namespace.put(`${search}`, `${JSON.stringify(result.results)}`, { expirationTtl: EXPIRATION_TTL });
+        }
         return c.json(result.results)
-
     }
 }
 
