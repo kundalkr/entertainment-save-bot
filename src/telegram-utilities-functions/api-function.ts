@@ -1,7 +1,7 @@
 type CopyMessageResponse = {
     ok: boolean;
     result?: { message_id: number };
-};
+};                                        
 
 export async function sendMessage(BotToken: string, chatId: string, message: string) {
 
@@ -35,6 +35,8 @@ export async function copyMessage(BotToken: string, destinationChatId: string, f
             })
         }
     )
+    
+    console.log(`message copied to channel ${destinationChatId} from chat ${from_chat_ids} with message id ${message_ids}`);
     return (await messageconfig.json()) as CopyMessageResponse;
 }
 
@@ -73,8 +75,6 @@ export async function deleteMessage(BotToken: string, chatId: string, message_id
         }
     )
 }
-
-
 export async function changeVideoCaption(BotToken:string,message_id:string, caption:string ) {
     
     const chatId = "-1003782530865";
@@ -98,3 +98,21 @@ export async function changeVideoCaption(BotToken:string,message_id:string, capt
 
 }
 
+export async function handleCallbackQuery(BotToken: string, callback: any) {
+
+  const callbackId = callback.id;
+
+  await fetch(
+    `https://api.telegram.org/bot${BotToken}/answerCallbackQuery`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json' 
+      },
+      body: JSON.stringify({
+        callback_query_id: callbackId
+      })
+    }
+  );
+
+}
