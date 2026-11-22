@@ -19,7 +19,7 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
 
   const inlineButtonArray: object[] = []
 
-  for (let num of data) {
+  for (const num of data) {
     const oneButton = [{ text: `${num.caption}`, callback_data: `${num.message_id}` }]
     inlineButtonArray.push(oneButton)
   }
@@ -27,6 +27,6 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
 }
 
 export function name_remover(movie_name: string) {
- let name = formatFileName(movie_name); 
+ const name = formatFileName(movie_name); 
   return name.replace(/@Graduate_Movies|@Latest_Movies_Reborn|@Graduate_Request|@SBANIME|@SupplyGang30|@Jay_TvMediaa|@MovieBazarClub/g, "").trim().replace(/\s+/g, " ");
 }

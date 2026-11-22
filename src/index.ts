@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { copyMessage, handleCallbackQuery,sendMessage } from './telegram-utilities-functions/api-function'
+import { copyMessage, handleCallbackQuery, sendMessage } from './telegram-utilities-functions/api-function'
 import { findTheMovieFromDatabase, insertTheValue } from './Database-functions/database-utilities-function'
 
 type Bindings = {
@@ -27,32 +27,41 @@ app.get('/', (c) => {
   })
 })
 
-let ce: any;
+// let ce: any;
 // Telegram webhook
 
 app.post('/telegram/webhook', async (c) => {
-  ce = c;
+  // ce = c;
 
   const update = await c.req.json()
   const message = update.message
-
-if (update.my_chat_member) {
-   await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `Data inserted successfully for file_id: ${JSON.stringify(update)}`);
-   return;
-}
   const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
 
-  if (message?.text) { await findTheMovieFromDatabase(c, message.text) }
+  // console.log(update)
+
+  if (update.my_chat_member) {
+    await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `Data inserted successfully for file_id: ${JSON.stringify(update)}`);
+    return;
+  }
+
+
+  if (message?.text) {
+    if (`${message.text}`.includes("copyright infringement")) {
+      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
+      return;
+    }
+    await findTheMovieFromDatabase(c, message.text)
+  }
 
   if (update.callback_query) {
     await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
-    let copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, "-1003782530865", update.callback_query.data);
+    const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, "-1003782530865", update.callback_query.data);
 
     if (copym.ok != true || !copym.result) {
       // console.error(`Failed to copy message ${update.callback_query.data} to channel`);
-      console.log(`${JSON.stringify(copym)}`);  
+      // console.log(`${JSON.stringify(copym)}`);
     }
-    console.log(`${update.callback_query.data} copied to channel`);
+    // console.log(`${update.callback_query.data} copied to channel`);
   }
   if (update.message?.video || update.message?.audio || update.message?.document) {
     await c.env.telegrammsgcopyqueue.send(update);
@@ -84,7 +93,7 @@ export default {
           message.ack();
 
         } catch (error) {
-          console.error('Queue processing error:', error);
+          // console.error('Queue processing error:', error);
           message.retry({ delaySeconds: 15 });
           continue;
         }

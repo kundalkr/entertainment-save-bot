@@ -110,7 +110,7 @@ export async function findTheMovieFromDatabase(c: Context, value: string) {
     const chat_Id = message.chat.id
     const search = value.toLowerCase()
 
-    let data = await c.env.entertainmentsavebot_kv_namespace.get(search, { type: 'json' });
+    const data = await c.env.entertainmentsavebot_kv_namespace.get(search, { type: 'json' });
 
     if (data) {
         await searchAndSendToUser(c, data as any[], chat_Id);

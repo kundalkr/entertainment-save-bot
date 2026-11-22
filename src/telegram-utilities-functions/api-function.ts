@@ -21,7 +21,7 @@ export async function sendMessage(BotToken: string, chatId: string, message: str
 }
 
 export async function copyMessage(BotToken: string, destinationChatId: string, from_chat_ids: string, message_ids: string) {
-    let messageconfig = await fetch(
+    const messageconfig = await fetch(
         `https://api.telegram.org/bot${BotToken}/copyMessage`,
         {
             method: 'POST',
@@ -36,7 +36,7 @@ export async function copyMessage(BotToken: string, destinationChatId: string, f
         }
     )
     
-    console.log(`message copied to channel ${destinationChatId} from chat ${from_chat_ids} with message id ${message_ids}`);
+    // console.log(`message copied to channel ${destinationChatId} from chat ${from_chat_ids} with message id ${message_ids}`);
     return (await messageconfig.json()) as CopyMessageResponse;
 }
 
