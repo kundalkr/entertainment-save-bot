@@ -13,6 +13,7 @@ export async function insertTheValue(env: Env, update: any) {
     const last_name = message.chat.last_name || "no last name"
 
     let message_id = 0;
+    
     const copymessages = await copyMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", chat_Id, message.message_id);
 
     if (copymessages.ok != true || !copymessages.result) {
