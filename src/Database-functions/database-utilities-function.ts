@@ -11,8 +11,6 @@ export async function insertTheValue(env: Env, update: any) {
     const username = message.chat.username || "no username"
     const first_name = message.chat.first_name || "no first name"
     const last_name = message.chat.last_name || "no last name"
-
-
     const file_id = message.video?.file_id || message.audio?.file_id || message.document?.file_id;
 
     const file_unique_id = message.video?.file_unique_id || message.audio?.file_unique_id || message.document?.file_unique_id;
@@ -36,20 +34,7 @@ export async function insertTheValue(env: Env, update: any) {
 
     let message_id = 0;
 
-    const copymessages = await copyMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", chat_Id, message.message_id);
 
-    if (copymessages.ok != true || !copymessages.result) {
-        await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `not fetching message id`);
-
-        return {
-            success: false,
-            error: copymessages ?? "Copy failed",
-            status: 502
-        };
-    } else {
-        message_id = copymessages.result.message_id;
-    }
- 
 
     const user_detail = await env.DB.prepare(`
     INSERT INTO users (chat_id,username,first_name,last_name,created_at,updated_at) VALUES (?,?,?,?,CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) ON CONFLICT(chat_id) DO UPDATE SET updated_at = CURRENT_TIMESTAMP RETURNING id;`)
@@ -59,7 +44,7 @@ export async function insertTheValue(env: Env, update: any) {
 
     try {
         movie_details = await env.DB.prepare(`
-    INSERT INTO movies (user_id,message_id,file_id,file_unique_id,file_name,caption, language, created_at) VALUES (?,?,?,?,?,?,?, CURRENT_TIMESTAMP)  RETURNING id;`).bind(user_detail.results[0].id, message_id, file_id, file_unique_id, name_remover(file_name), name_remover(caption), language).run();
+    INSERT INTO movie(user_id,file_id,file_unique_id,file_name,caption, language, created_at) VALUES (?,?,?,?,?,?, CURRENT_TIMESTAMP)  RETURNING id;`).bind(user_detail.results[0].id, file_id, file_unique_id, name_remover(file_name), name_remover(caption), language).run();
     } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
 
@@ -74,6 +59,7 @@ export async function insertTheValue(env: Env, update: any) {
                     status: 409
                 };
             }
+
             if (msg.includes("movies.file_unique_id")) {
                 await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `already exist: ${file_name}`);
                 await deleteMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", message_id);
@@ -84,7 +70,7 @@ export async function insertTheValue(env: Env, update: any) {
                 };
             }
             return {
-                success: false,
+                success: true,
                 error: "error conflict",
                 status: 409
             };
@@ -92,8 +78,31 @@ export async function insertTheValue(env: Env, update: any) {
         throw err; // some other error
     }
 
+    const copymessages = await copyMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", chat_Id, message.message_id);
+
+    if (copymessages.ok != true || !copymessages.result) {
+        await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `not fetching message id`);
+
+        return {
+            success: false,
+            error: copymessages ?? "Copy failed",
+            status: 502
+        };
+    } else {
+        message_id = copymessages.result.message_id;
+    }
+
+    try {
+        await env.DB.prepare(`
+    INSERT INTO message_detail (movie_id,message_id,group_chat_id) VALUES (?,?,?)`).bind(movie_details.results[0].id, message_id, "-1003782530865").run();
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        await sendMessage(env.TELEGRAM_BOT_TOKEN, "573611615", `${msg}`);
+        throw err; // some other error
+    }
+
     await env.DB.prepare(`
-    INSERT INTO video_description (movie_id,file_size,duration,width,height,mime_type) VALUES (?,?,?,?,?,?)`).bind(movie_details.results[0].id, file_size, duration, width, height, mime_type).run();
+    INSERT INTO video_details (movie_id,file_size,duration,width,height,mime_type) VALUES (?,?,?,?,?,?)`).bind(movie_details.results[0].id, file_size, duration, width, height, mime_type).run();
 
     await changeVideoCaption(env.TELEGRAM_BOT_TOKEN, `${message_id}`, `${name_remover(caption || file_name || "No caption")}`);
 
