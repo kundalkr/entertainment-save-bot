@@ -58,10 +58,10 @@ export async function insertTheValue(env: Env, update: any) {
     INSERT INTO movie(user_id,file_id,file_unique_id,file_name,caption, language, created_at) VALUES (?,?,?,?,?,?, CURRENT_TIMESTAMP)  RETURNING id;`).bind(user_detail.results[0].id, file_id, file_unique_id, name_remover(file_name), name_remover(caption), language).run();
     } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
-        await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `error: ${msg}`);
+  
         if (msg.includes("UNIQUE constraint failed")) {
 
-            if (msg.includes("movies.file_id")) {
+            if (msg.includes("movie.file_id")) {
                 await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `already exist: ${file_name}`);
                 await deleteMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", message_id);
                 return {
@@ -71,7 +71,7 @@ export async function insertTheValue(env: Env, update: any) {
                 };
             }
 
-            if (msg.includes("movies.file_unique_id")) {
+            if (msg.includes("movie.file_unique_id")) {
                 await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `already exist: ${file_name}`);
                 await deleteMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", message_id);
                 return {
