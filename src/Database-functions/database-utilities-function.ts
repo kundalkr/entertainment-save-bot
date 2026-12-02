@@ -32,8 +32,11 @@ export async function insertTheValue(env: Env, update: any) {
     const width = message.video?.width || "null";
 
     let message_id = 0;
+    let group_chat_id_Array = ["-1003782530865","-1005627969461"];
 
-    const copymessages = await copyMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", chat_Id, message.message_id);
+    const group_chat_id = group_chat_id_Array[Math.floor(Math.random() * group_chat_id_Array.length)];
+    
+    const copymessages = await copyMessage(env.TELEGRAM_BOT_TOKEN, group_chat_id, chat_Id, message.message_id);
 
     if (copymessages.ok != true || !copymessages.result) {
         await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `not fetching message id`);
@@ -44,7 +47,7 @@ export async function insertTheValue(env: Env, update: any) {
             status: 502
         };
     } else {
-        message_id = copymessages.result.message_id;
+        message_id = copymessages.result.message_id; 
     }
 
     const user_detail = await env.DB.prepare(`
@@ -63,7 +66,7 @@ export async function insertTheValue(env: Env, update: any) {
 
             if (msg.includes("movie.file_id")) {
                 await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `already exist: ${file_name}`);
-                await deleteMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", message_id);
+                await deleteMessage(env.TELEGRAM_BOT_TOKEN, group_chat_id, message_id);
                 return {
                     success: true,
                     error: "File already exists",
@@ -73,7 +76,7 @@ export async function insertTheValue(env: Env, update: any) {
 
             if (msg.includes("movie.file_unique_id")) {
                 await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `already exist: ${file_name}`);
-                await deleteMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", message_id);
+                await deleteMessage(env.TELEGRAM_BOT_TOKEN, group_chat_id, message_id);
                 return {
                     success: true,
                     error: "File already exists",
@@ -94,7 +97,7 @@ export async function insertTheValue(env: Env, update: any) {
 
     try {
         await env.DB.prepare(`
-    INSERT INTO message_detail (movie_id,message_id,group_chat_id) VALUES (?,?,?)`).bind(movie_details.results[0].id, message_id, "-1003782530865").run();
+    INSERT INTO message_detail (movie_id,message_id,group_chat_id) VALUES (?,?,?)`).bind(movie_details.results[0].id, message_id, group_chat_id).run();
     } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         await sendMessage(env.TELEGRAM_BOT_TOKEN, "573611615", `${msg}`);
@@ -131,7 +134,7 @@ export async function findTheMovieFromDatabase(c: Context, value: string) {
     } else {
         // const result = await c.env.DB.prepare(`SELECT message_id, file_name, caption FROM movies WHERE LOWER(file_name) LIKE ? OR LOWER(caption) LIKE ?`).bind(`%${search}%`, `%${search}%`).all()
 
-        const result = await c.env.DB.prepare(`SELECT md.message_id, m.file_name,m.caption FROM movie AS m INNER JOIN message_detail AS md ON m.id = md.movie_id WHERE LOWER(m.file_name) LIKE ? OR LOWER(m.caption) LIKE ?;`).bind(`%${search}%`, `%${search}%`).all()
+        const result = await c.env.DB.prepare(`SELECT md.message_id,md.group_chat_id, m.file_name,m.caption FROM movie AS m INNER JOIN message_detail AS md ON m.id = md.movie_id WHERE LOWER(m.file_name) LIKE ? OR LOWER(m.caption) LIKE ?;`).bind(`%${search}%`, `%${search}%`).all()
 
         const r = c.json(result.results)
 
