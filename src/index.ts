@@ -56,7 +56,8 @@ app.post('/telegram/webhook', async (c) => {
   if (update.callback_query) {
     await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
     const callBackQueryData = JSON.parse(update.callback_query.data);
-
+console.log(`callback query data: ${callBackQueryData}`);
+console.log(`callback query data : ${JSON.stringify(callBackQueryData)}`);
     const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId,callBackQueryData.group_chat_id, callBackQueryData.message_id);
 
     if (copym.ok != true || !copym.result) {
