@@ -35,15 +35,14 @@ app.post('/telegram/webhook', async (c) => {
 
   const update = await c.req.json()
   const message = update.message
-  console.log(update)
-  const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
-
-  
-
-  if (update.my_chat_member) {
+  // console.log(update)
+    if (update.my_chat_member) {
     await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `Data inserted successfully for file_id: ${JSON.stringify(update)}`);
     return;
   }
+  const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
+
+
 
 
   if (message?.text) {
@@ -57,9 +56,9 @@ app.post('/telegram/webhook', async (c) => {
   if (update.callback_query) {
     await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
     const callBackQueryData = JSON.parse(update.callback_query.data);
-console.log(`callback query data: ${callBackQueryData}`);
-console.log(`callback query data : ${JSON.stringify(callBackQueryData)}`);
-    const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId,callBackQueryData.group_chat_id, callBackQueryData.message_id);
+    console.log(`callback query data: ${callBackQueryData}`);
+    console.log(`callback query data : ${JSON.stringify(callBackQueryData)}`);
+    const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
 
     if (copym.ok != true || !copym.result) {
       // console.error(`Failed to copy message ${update.callback_query.data} to channel`);
