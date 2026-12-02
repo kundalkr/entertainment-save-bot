@@ -31,11 +31,22 @@ export async function insertTheValue(env: Env, update: any) {
 
     const width = message.video?.width || "null";
 
+        let message_id = 0;
 
-    let message_id = 0;
+    const copymessages = await copyMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", chat_Id, message.message_id);
 
+    if (copymessages.ok != true || !copymessages.result) {
+        await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `not fetching message id`);
 
-
+        return {
+            success: false,
+            error: copymessages ?? "Copy failed",
+            status: 502
+        };
+    } else {
+        message_id = copymessages.result.message_id;
+    }
+    
     const user_detail = await env.DB.prepare(`
     INSERT INTO users (chat_id,username,first_name,last_name,created_at,updated_at) VALUES (?,?,?,?,CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) ON CONFLICT(chat_id) DO UPDATE SET updated_at = CURRENT_TIMESTAMP RETURNING id;`)
         .bind(chat_Id, username, first_name, last_name).run();
@@ -78,19 +89,7 @@ export async function insertTheValue(env: Env, update: any) {
         throw err; // some other error
     }
 
-    const copymessages = await copyMessage(env.TELEGRAM_BOT_TOKEN, "-1003782530865", chat_Id, message.message_id);
 
-    if (copymessages.ok != true || !copymessages.result) {
-        await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `not fetching message id`);
-
-        return {
-            success: false,
-            error: copymessages ?? "Copy failed",
-            status: 502
-        };
-    } else {
-        message_id = copymessages.result.message_id;
-    }
 
     try {
         await env.DB.prepare(`
