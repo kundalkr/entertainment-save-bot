@@ -32,7 +32,7 @@ export async function insertTheValue(env: Env, update: any) {
     const width = message.video?.width || "null";
 
     let message_id = 0;
-    let group_chat_id_Array = ["-1003782530865","-1005627969461"];
+    let group_chat_id_Array = ["-1003782530865","-1005627969461","-1005794903888"];
 
     const group_chat_id = group_chat_id_Array[Math.floor(Math.random() * group_chat_id_Array.length)];
     
