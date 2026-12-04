@@ -49,11 +49,21 @@ export async function insertTheValue(env: Env, update: any) {
     } else {
         message_id = copymessages.result.message_id;
     }
-
-    const user_detail = await env.DB.prepare(`
+   let  user_detail;
+try{
+     user_detail = await env.DB.prepare(`
     INSERT INTO users (chat_id,username,first_name,last_name,created_at,updated_at) VALUES (?,?,?,?,CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) ON CONFLICT(chat_id) DO UPDATE SET updated_at = CURRENT_TIMESTAMP RETURNING id;`)
         .bind(chat_Id, username, first_name, last_name).run();
-
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `Error inserting user details: ${msg}`);
+        await deleteMessage(env.TELEGRAM_BOT_TOKEN, group_chat_id, message_id);
+        return {
+            success: true,
+            error: "Error inserting user details",
+            status: 500
+        };
+    }
     let movie_details;
 
     try {
