@@ -164,10 +164,10 @@ export async function findTheMovieFromDatabase(c: Context, value: string) {
         await searchAndSendToUser(c, result.results, chat_Id);
         if (result.results.length === 0) {
             await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `No results found for: ${search}`);
+            return c.json({ message: `No results found for: ${search}` });
         } else {
             await c.env.entertainmentsavebot_kv_namespace.put(`${search}`, `${JSON.stringify(result.results)}`, { expirationTtl: EXPIRATION_TTL });
         }
         return c.json(result.results)
     }
 }
-
