@@ -100,7 +100,7 @@ export async function insertTheValue(env: Env, update: any) {
         }
         throw err; // some other error
     }
-    
+
     try {
         await env.DB.prepare(`
     INSERT INTO message_detail (movie_id,message_id,group_chat_id) VALUES (?,?,?)`).bind(movie_details.results[0].id, message_id, group_chat_id).run();
@@ -110,12 +110,19 @@ export async function insertTheValue(env: Env, update: any) {
         throw err; // some other error
     }
 
-    await env.DB.prepare(`
+    try {
+        await env.DB.prepare(`
     INSERT INTO video_details (movie_id,file_size,duration,width,height,mime_type) VALUES (?,?,?,?,?,?)`).bind(movie_details.results[0].id, file_size, duration, width, height, mime_type).run();
 
-    await changeVideoCaption(env.TELEGRAM_BOT_TOKEN, `${message_id}`, `${name_remover(caption || file_name || "No caption")}`);
+        await changeVideoCaption(env.TELEGRAM_BOT_TOKEN, `${message_id}`, `${name_remover(caption || file_name || "No caption")}`);
 
-    await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `Data inserted successfully for file_id: ${file_name}`);
+        await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `Data inserted successfully for file_id: ${file_name}`);
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        await sendMessage(env.TELEGRAM_BOT_TOKEN, "573611615", `${msg}`);
+        throw err; // some other error
+    }
+
 
     return {
         success: true,
