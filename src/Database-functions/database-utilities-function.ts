@@ -89,10 +89,10 @@ export async function insertTheValue(env: Env, update: any) {
                 error: "error conflict",
                 status: 409
             };
-        }else{
-                await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `Error inserting movie details: ${msg}`);
-                await deleteMessage(env.TELEGRAM_BOT_TOKEN, group_chat_id, message_id);
-                   return {
+        } else {
+            await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `Error inserting movie details: ${msg}`);
+            await deleteMessage(env.TELEGRAM_BOT_TOKEN, group_chat_id, message_id);
+            return {
                 success: true,
                 error: "error conflict",
                 status: 409
@@ -100,9 +100,7 @@ export async function insertTheValue(env: Env, update: any) {
         }
         throw err; // some other error
     }
-
-
-
+    
     try {
         await env.DB.prepare(`
     INSERT INTO message_detail (movie_id,message_id,group_chat_id) VALUES (?,?,?)`).bind(movie_details.results[0].id, message_id, group_chat_id).run();
