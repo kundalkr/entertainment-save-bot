@@ -32,10 +32,10 @@ export async function insertTheValue(env: Env, update: any) {
     const width = message.video?.width || "null";
 
     let message_id = 0;
-    let group_chat_id_Array = ["-1003782530865","-1005627969461","-1005794903888"];
+    let group_chat_id_Array = ["-1003782530865", "-1005627969461", "-1005794903888"];
 
     const group_chat_id = group_chat_id_Array[Math.floor(Math.random() * group_chat_id_Array.length)];
-    
+
     const copymessages = await copyMessage(env.TELEGRAM_BOT_TOKEN, group_chat_id, chat_Id, message.message_id);
 
     if (copymessages.ok != true || !copymessages.result) {
@@ -47,7 +47,7 @@ export async function insertTheValue(env: Env, update: any) {
             status: 502
         };
     } else {
-        message_id = copymessages.result.message_id; 
+        message_id = copymessages.result.message_id;
     }
 
     const user_detail = await env.DB.prepare(`
@@ -61,7 +61,7 @@ export async function insertTheValue(env: Env, update: any) {
     INSERT INTO movie(user_id,file_id,file_unique_id,file_name,caption, language, created_at) VALUES (?,?,?,?,?,?, CURRENT_TIMESTAMP)  RETURNING id;`).bind(user_detail.results[0].id, file_id, file_unique_id, name_remover(file_name), name_remover(caption), language).run();
     } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
-  
+
         if (msg.includes("UNIQUE constraint failed")) {
 
             if (msg.includes("movie.file_id")) {
@@ -85,6 +85,14 @@ export async function insertTheValue(env: Env, update: any) {
             }
 
             return {
+                success: true,
+                error: "error conflict",
+                status: 409
+            };
+        }else{
+                await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `Error inserting movie details: ${msg}`);
+                await deleteMessage(env.TELEGRAM_BOT_TOKEN, group_chat_id, message_id);
+                   return {
                 success: true,
                 error: "error conflict",
                 status: 409

@@ -36,15 +36,11 @@ app.post('/telegram/webhook', async (c) => {
   const update = await c.req.json()
   const message = update.message
   // console.log(update)
-    if (update.my_chat_member) {
+  if (update.my_chat_member) {
     await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
     return;
   }
   const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
-
-
-
-
   if (message?.text) {
     if (`${message.text}`.includes("copyright infringement")) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
@@ -67,7 +63,16 @@ app.post('/telegram/webhook', async (c) => {
     // console.log(`${update.callback_query.data} copied to channel`);
   }
   if (update.message?.video || update.message?.audio || update.message?.document) {
-    await c.env.telegrammsgcopyqueue.send(update);
+    try {
+      await c.env.telegrammsgcopyqueue.send(update);
+    } catch (error) {
+      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `${error}`);
+    }
+
+
+
+
+
   }
   return c.json({ ok: true })
 })
