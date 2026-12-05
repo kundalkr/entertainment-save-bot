@@ -49,11 +49,11 @@ export async function insertTheValue(env: Env, update: any) {
     } else {
         message_id = copymessages.result.message_id;
     }
-   let  user_detail;
-try{
-     user_detail = await env.DB.prepare(`
+    let user_detail;
+    try {
+        user_detail = await env.DB.prepare(`
     INSERT INTO users (chat_id,username,first_name,last_name,created_at,updated_at) VALUES (?,?,?,?,CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) ON CONFLICT(chat_id) DO UPDATE SET updated_at = CURRENT_TIMESTAMP RETURNING id;`)
-        .bind(chat_Id, username, first_name, last_name).run();
+            .bind(chat_Id, username, first_name, last_name).run();
     } catch (err) {
         const msg = err instanceof Error ? err.message : String(err);
         await sendMessage(env.TELEGRAM_BOT_TOKEN, chat_Id, `Error inserting user details: ${msg}`);
@@ -156,18 +156,28 @@ export async function findTheMovieFromDatabase(c: Context, value: string) {
         return c.json(data)
     } else {
         // const result = await c.env.DB.prepare(`SELECT message_id, file_name, caption FROM movies WHERE LOWER(file_name) LIKE ? OR LOWER(caption) LIKE ?`).bind(`%${search}%`, `%${search}%`).all()
+        try {
+            const result = await c.env.DB.prepare(`SELECT md.message_id,md.group_chat_id, m.file_name,m.caption FROM movie AS m INNER JOIN message_detail AS md ON m.id = md.movie_id WHERE LOWER(m.file_name) LIKE ? OR LOWER(m.caption) LIKE ?;`).bind(`%${search}%`, `%${search}%`).all()
 
-        const result = await c.env.DB.prepare(`SELECT md.message_id,md.group_chat_id, m.file_name,m.caption FROM movie AS m INNER JOIN message_detail AS md ON m.id = md.movie_id WHERE LOWER(m.file_name) LIKE ? OR LOWER(m.caption) LIKE ?;`).bind(`%${search}%`, `%${search}%`).all()
 
-        const r = c.json(result.results)
+            const r = c.json(result.results)
 
-        await searchAndSendToUser(c, result.results, chat_Id);
-        if (result.results.length === 0) {
-            await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `No results found for: ${search}`);
-            return c.json({ message: `No results found for: ${search}` });
-        } else {
-            await c.env.entertainmentsavebot_kv_namespace.put(`${search}`, `${JSON.stringify(result.results)}`, { expirationTtl: EXPIRATION_TTL });
+            await searchAndSendToUser(c, result.results, chat_Id);
+            if (result.results.length === 0) {
+                await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `No results found for: ${search}`);
+                return c.json({ message: `No results found for: ${search}` });
+            } else {
+                await c.env.entertainmentsavebot_kv_namespace.put(`${search}`, `${JSON.stringify(result.results)}`, { expirationTtl: EXPIRATION_TTL });
+            }
+            return c.json(result.results)
+
         }
-        return c.json(result.results)
+
+        catch (err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `Error searching for movie: ${msg}`);
+            return c.json({ message: `Error searching for movie: ${msg}` });
+        }
+
     }
 }
