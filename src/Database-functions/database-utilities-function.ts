@@ -157,7 +157,7 @@ export async function findTheMovieFromDatabase(c: Context, value: string) {
     } else {
         // const result = await c.env.DB.prepare(`SELECT message_id, file_name, caption FROM movies WHERE LOWER(file_name) LIKE ? OR LOWER(caption) LIKE ?`).bind(`%${search}%`, `%${search}%`).all()
         try {
-            const result = await c.env.DB.prepare(`SELECT md.message_id,md.group_chat_id, m.file_name,m.caption FROM movie AS m INNER JOIN message_detail AS md ON m.id = md.movie_id WHERE LOWER(m.file_name) LIKE ? OR LOWER(m.caption) LIKE ?;`).bind(`%${search}%`, `%${search}%`).all()
+            const result = await c.env.DB.prepare(`SELECT md.message_id,md.group_chat_id, m.file_name,m.caption FROM movie AS m INNER JOIN message_detail AS md ON m.id = md.movie_id WHERE LOWER(m.file_name) LIKE ? OR LOWER(m.caption) LIKE ? Limit 10;`).bind(`%${search}%`, `%${search}%`).all()
 
 
             const r = c.json(result.results)
