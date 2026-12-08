@@ -35,8 +35,7 @@ app.post('/telegram/webhook', async (c) => {
 
   const update = await c.req.json()
   const message = update.message
-  console.log(update)
-  return;
+
   if (update.my_chat_member) {
     await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
     return;
