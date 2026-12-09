@@ -68,11 +68,6 @@ app.post('/telegram/webhook', async (c) => {
     } catch (error) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `${error}`);
     }
-
-
-
-
-
   }
   return c.json({ ok: true })
 })

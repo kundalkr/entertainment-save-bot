@@ -10,22 +10,16 @@ type arrayobject = {
 
 function formatFileName(str: string): string {
   const lastDot = str.lastIndexOf(".");
-
   if (lastDot === -1) return str.replace(/[._]/g, " ");
-
   return str.slice(0, lastDot).replace(/[._]/g, " ") + str.slice(lastDot);
 }
 
 export async function searchAndSendToUser(c: Context, data: arrayobject[], chatid: string) {
-
   const inlineButtonArray: object[] = []
-
   for (const num of data) {
-
     // const oneButton = [{ text: `${num.caption}`, callback_data: `${num.message_id}` }]
-
     const oneButton = [{
-      text: `${num.caption}`, callback_data: `${JSON.stringify({
+      text: `${num.caption === "no caption" ? num.file_name : num.caption}`, callback_data: `${JSON.stringify({
         message_id: num.message_id, group_chat_id: num.group_chat_id
       })}`
     }]
