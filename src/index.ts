@@ -52,6 +52,7 @@ console.log(`Received update: ${JSON.stringify(update)}`);
 
   if (message.entities[0].type === "bot_command") {
      await createNewSeries(c, update, message.text)
+     return;
   }
 
   if (update.callback_query) {
