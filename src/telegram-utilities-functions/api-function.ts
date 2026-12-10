@@ -21,9 +21,6 @@ export async function sendMessage(BotToken: string, chatId: string, message: str
 }
 
 export async function copyMessage(BotToken: string, destinationChatId: string, from_chat_ids: string, message_ids: string) {
-
-
-
     const messageconfig = await fetch(
         `https://api.telegram.org/bot${BotToken}/copyMessage`,
         {
@@ -38,7 +35,6 @@ export async function copyMessage(BotToken: string, destinationChatId: string, f
             })
         }
     )
-
     // console.log(`message copied to channel ${destinationChatId} from chat ${from_chat_ids} with message id ${message_ids}`);
     return (await messageconfig.json()) as CopyMessageResponse;
 }
@@ -64,31 +60,28 @@ export async function sendMessageWithInlineKeyboard(BotToken: string, arrayOfBut
 }
 
 export async function setMyCommands(BotToken: string) {
-try {
-    await fetch(
-        `https://api.telegram.org/bot${BotToken}/setMyCommands`, 
-        {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
+    try {
+        await fetch(
+            `https://api.telegram.org/bot${BotToken}/setMyCommands`,
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
 
-                commands: [
-                    { command: "Add_To_Series", description: "enter all the details" }
-                ]
-            })
-        }
-    )}
+                    commands: [
+                        { command: "add_To_Series", description: "enter all the details" }
+                    ]
+                })
+            }
+
+        )
+    }
     catch (error) {
-        console.error(`Error setting bot commands : ${error}`); 
-    }   
+        console.error(`Error setting bot commands : ${error}`);
+    }
 }
-
-
-
-
-
 
 export async function deleteMessage(BotToken: string, chatId: string, message_id: number) {
     await fetch(
@@ -105,6 +98,7 @@ export async function deleteMessage(BotToken: string, chatId: string, message_id
         }
     )
 }
+
 export async function changeVideoCaption(BotToken: string, message_id: string, caption: string) {
 
     const chatId = "-1003782530865";
