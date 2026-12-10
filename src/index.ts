@@ -36,7 +36,9 @@ app.post('/telegram/webhook', async (c) => {
   await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
   const update = await c.req.json()
   const message = update.message
-  // console.log(`Received update: ${JSON.stringify(update)}`);
+  console.log(`=================================================================`);
+  console.log(`Received update: ${JSON.stringify(update)}`);
+  console.log(`=================================================================`);
   if (update.my_chat_member) {
     await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
     return;
@@ -65,12 +67,6 @@ app.post('/telegram/webhook', async (c) => {
       const callBackQueryData = JSON.parse(update.callback_query.data);
       const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
     }
-
-
-    // if (copym.ok != true || !copym.result) {
-    // console.error(`Failed to copy message ${update.callback_query.data} to channel`);
-    // console.log(`${JSON.stringify(copym)}`);
-    // }
   }
 
   if (update.message?.video || update.message?.audio || update.message?.document) {
