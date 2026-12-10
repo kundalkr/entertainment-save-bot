@@ -79,9 +79,12 @@ app.post('/telegram/webhook', async (c) => {
   return c.json({ ok: true })
 })
 }catch (error) {
+  console.log(`ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp`);
   console.error(`Error setting up webhook: ${error}`);
+  console.log(`Error setting up webhook: ${error instanceof Error ? error.message : String(error)}`);
   // Optionally, you can send a response indicating the error
   // return c.json({ ok: false, error: 'Error setting up webhook' }, 500);
+    console.log(`ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp`);
 }
 export default {
   fetch: app.fetch,
