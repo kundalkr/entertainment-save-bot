@@ -49,6 +49,7 @@ app.post('/telegram/webhook', async (c) => {
   }
 
   if (message?.text) {
+     if (`${message.text}`.includes("/add_to_series")) {}
     if (`${message.text}`.includes("copyright infringement")) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
       return;
