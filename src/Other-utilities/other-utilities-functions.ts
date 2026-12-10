@@ -33,7 +33,6 @@ export function name_remover(movie_name: string) {
   return name.replace(/@Graduate_Movies|@Latest_Movies_Reborn|@Graduate_Request|@SBANIME|@SupplyGang30|@Jay_TvMediaa|@MovieBazarClub/g, "").trim().replace(/\s+/g, " ");
 }
 
-export function 
 
 
 
