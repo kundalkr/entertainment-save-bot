@@ -42,18 +42,18 @@ app.post('/telegram/webhook', async (c) => {
     return;
   }
   const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
-  
-    if (message.entities[0].type === "bot_command") {
+
+  if (message.entities[0].type === "bot_command") {
     await createNewSeries(c, update, message.text)
     return;
   }
-  
+
   if (message?.text) {
     if (`${message.text}`.includes("copyright infringement")) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
       return;
     }
-    await findTheMovieFromDatabase(c, message.text)
+    // await findTheMovieFromDatabase(c, message.text)
   }
 
 
