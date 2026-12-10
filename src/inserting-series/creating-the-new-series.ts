@@ -13,6 +13,6 @@ export async function createNewSeries(c: Context, update: any, str: string) {
   inlineButtonArray.push(oneButton)
 
   await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chat_Id)
-  return `New Series Created: ${str}`
+  return;
 }
 
