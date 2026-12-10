@@ -1,7 +1,7 @@
 import { sendMessageWithInlineKeyboard } from "../telegram-utilities-functions/api-function";
-import { Env } from '../index';
+import { Context } from "hono";
 
-export async function createNewSeries(env: Env, update: any, str: string) {
+export async function createNewSeries(c: Context, update: any, str: string) {
   const inlineButtonArray: object[] = []
   const message = update.message;
   const chat_Id = message.chat.id || "no chat id";
@@ -12,9 +12,9 @@ export async function createNewSeries(env: Env, update: any, str: string) {
 
   inlineButtonArray.push(oneButton)
 
-  await sendMessageWithInlineKeyboard(env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chat_Id)
+  await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chat_Id)
 
-  await sendMessageWithInlineKeyboard(env.TELEGRAM_BOT_TOKEN, [[{ text: `New Series Created: ${str}`, callback_data: `new_series_created` }]], "-1003782530865")
+  await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, [[{ text: `New Series Created: ${str}`, callback_data: `new_series_created` }]], "-1003782530865")
   return `New Series Created: ${str}`
 }
 

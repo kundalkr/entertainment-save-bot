@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { copyMessage, handleCallbackQuery, sendMessage, setMyCommands } from './telegram-utilities-functions/api-function'
 import { findTheMovieFromDatabase, insertTheValue } from './Database-functions/database-utilities-function'
+import { createNewSeries } from './inserting-series/creating-the-new-series'
 
 type Bindings = {
   TELEGRAM_BOT_TOKEN: string
@@ -50,7 +51,7 @@ console.log(`Received update: ${JSON.stringify(update)}`);
   }
 
   if (message.entities[0].type === "bot_command") {
-      
+     await createNewSeries(c, update, message.text)
   }
 
   if (update.callback_query) {
