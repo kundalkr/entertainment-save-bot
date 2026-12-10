@@ -49,6 +49,10 @@ console.log(`Received update: ${JSON.stringify(update)}`);
     await findTheMovieFromDatabase(c, message.text)
   }
 
+  if (message.entities[0].type === "bot_command") {
+      
+  }
+
   if (update.callback_query) {
     await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
     const callBackQueryData = JSON.parse(update.callback_query.data);
@@ -59,6 +63,7 @@ console.log(`Received update: ${JSON.stringify(update)}`);
       // console.log(`${JSON.stringify(copym)}`);
     }
   }
+
   if (update.message?.video || update.message?.audio || update.message?.document) {
     try {
       await c.env.telegrammsgcopyqueue.send(update);
@@ -97,7 +102,7 @@ export default {
           message.retry({ delaySeconds: 15 });
           continue;
         }
-      } else {
+      } else {    
         message.ack();
       }
 

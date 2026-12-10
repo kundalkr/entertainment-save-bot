@@ -70,13 +70,13 @@ export async function setMyCommands(botToken: string) {
                 },
                 body: JSON.stringify({
                     commands: [
-                        { command: "add_to_series", description: "enter all the details" }
+                        { command: "add_to_series", description: "enter all the details" }, { command: "create_new_series", description: "create new series" }
                     ]
                 })
             }
         );
 
-        const data:any = await response.json();
+        const data: any = await response.json();
 
         if (!data.ok) {
             console.error(`Telegram API error: ${data.description}`);

@@ -1,314 +1,60 @@
 {
-  "update_id": 308556485,
+  "update_id": 308557781,
   "message": {
-    "message_id": 74593,
+    "message_id": 77173,
     "from": {
       "id": 573611615,
       "is_bot": false,
       "first_name": "Kundal",
       "last_name": "Kumar",
-      "username": 'Funnygamer0',
-      "language_code": 'en'
+      "username": "Funnygamer0",
+      "language_code": "en"
     },
     "chat": {
-      id: 573611615,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      type: 'private'
+      "id": 573611615,
+      "first_name": "Kundal",
+      "last_name": "Kumar",
+      "username": "Funnygamer0",
+      "type": "private"
     },
-    date: 1796743307,
-    forward_origin: {
-      type: 'channel',
-      chat: [Object],
-      message_id: 34,
-      date: 1652362511
-    },
-    forward_from_chat: {
-      id: -1001523752524,
-      title: 'Webseries Netflix/Amazon/Mx',
-      username: 'nikusummetAmazonprimenetflixMx',
-      type: 'channel'
-    },
-    forward_from_message_id: 34,
-    forward_date: 1652362511,
-    document: {
-      file_name: 'Agent.Carter.S02E10.480p.x264.mkv',
-      mime_type: 'video/x-matroska',
-      file_id: 'BQACAgQAAxkBAAEBIEBrF5sEECUvgJUNB2H7zSKJ1cqYdgACmhIAAmq0CFELo9Y6-0SG_j0E',
-      file_unique_id: 'AgADmhIAAmq0CFE',
-      file_size: 171346345
-    },
-    caption: 'Agent Carter\nS02 E10'
+    "date": 1796887349,
+    "text": "/ram",
+    "entities": [
+      {
+        "offset": 0,
+        "length": 4,
+        "type": "bot_command"
+      }
+    ]
   }
 }
-POST https://entertainmentsavebot.csvidyalaya1.workers.dev/telegram/webhook - Ok @ 12/8/2026, 8:51:47 PM
-  (log) {
-  update_id: 308556485,
-  message: {
-    message_id: 74593,
-    from: {
-      id: 573611615,
-      is_bot: false,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      language_code: 'en'
+{
+  "update_id": 308557780,
+  "message": {
+    "message_id": 77170,
+    "from": {
+      "id": 573611615,
+      "is_bot": false,
+      "first_name": "Kundal",
+      "last_name": "Kumar",
+      "username": "Funnygamer0",
+      "language_code": "en"
     },
-    chat: {
-      id: 573611615,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      type: 'private'
+    "chat": {
+      "id": 573611615,
+      "first_name": "Kundal",
+      "last_name": "Kumar",
+      "username": "Funnygamer0",
+      "type": "private"
     },
-    date: 1796743307,
-    forward_origin: {
-      type: 'channel',
-      chat: [Object],
-      message_id: 34,
-      date: 1652362511
-    },
-    forward_from_chat: {
-      id: -1001523752524,
-      title: 'Webseries Netflix/Amazon/Mx',
-      username: 'nikusummetAmazonprimenetflixMx',
-      type: 'channel'
-    },
-    forward_from_message_id: 34,
-    forward_date: 1652362511,
-    document: {
-      file_name: 'Agent.Carter.S02E10.480p.x264.mkv',
-      mime_type: 'video/x-matroska',
-      file_id: 'BQACAgQAAxkBAAEBIEBrF5sEECUvgJUNB2H7zSKJ1cqYdgACmhIAAmq0CFELo9Y6-0SG_j0E',
-      file_unique_id: 'AgADmhIAAmq0CFE',
-      file_size: 171346345
-    },
-    caption: 'Agent Carter\nS02 E10'
-  }
-}
-POST https://entertainmentsavebot.csvidyalaya1.workers.dev/telegram/webhook - Ok @ 12/8/2026, 8:51:49 PM
-  (log) {
-  update_id: 308556485,
-  message: {
-    message_id: 74593,
-    from: {
-      id: 573611615,
-      is_bot: false,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      language_code: 'en'
-    },
-    chat: {
-      id: 573611615,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      type: 'private'
-    },
-    date: 1796743307,
-    forward_origin: {
-      type: 'channel',
-      chat: [Object],
-      message_id: 34,
-      date: 1652362511
-    },
-    forward_from_chat: {
-      id: -1001523752524,
-      title: 'Webseries Netflix/Amazon/Mx',
-      username: 'nikusummetAmazonprimenetflixMx',
-      type: 'channel'
-    },
-    forward_from_message_id: 34,
-    forward_date: 1652362511,
-    document: {
-      file_name: 'Agent.Carter.S02E10.480p.x264.mkv',
-      mime_type: 'video/x-matroska',
-      file_id: 'BQACAgQAAxkBAAEBIEBrF5sEECUvgJUNB2H7zSKJ1cqYdgACmhIAAmq0CFELo9Y6-0SG_j0E',
-      file_unique_id: 'AgADmhIAAmq0CFE',
-      file_size: 171346345
-    },
-    caption: 'Agent Carter\nS02 E10'
-  }
-}
-POST https://entertainmentsavebot.csvidyalaya1.workers.dev/telegram/webhook - Ok @ 12/8/2026, 8:51:53 PM
-  (log) {
-  update_id: 308556485,
-  message: {
-    message_id: 74593,
-    from: {
-      id: 573611615,
-      is_bot: false,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      language_code: 'en'
-    },
-    chat: {
-      id: 573611615,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      type: 'private'
-    },
-    date: 1796743307,
-    forward_origin: {
-      type: 'channel',
-      chat: [Object],
-      message_id: 34,
-      date: 1652362511
-    },
-    forward_from_chat: {
-      id: -1001523752524,
-      title: 'Webseries Netflix/Amazon/Mx',
-      username: 'nikusummetAmazonprimenetflixMx',
-      type: 'channel'
-    },
-    forward_from_message_id: 34,
-    forward_date: 1652362511,
-    document: {
-      file_name: 'Agent.Carter.S02E10.480p.x264.mkv',
-      mime_type: 'video/x-matroska',
-      file_id: 'BQACAgQAAxkBAAEBIEBrF5sEECUvgJUNB2H7zSKJ1cqYdgACmhIAAmq0CFELo9Y6-0SG_j0E',
-      file_unique_id: 'AgADmhIAAmq0CFE',
-      file_size: 171346345
-    },
-    caption: 'Agent Carter\nS02 E10'
-  }
-}
-POST https://entertainmentsavebot.csvidyalaya1.workers.dev/telegram/webhook - Ok @ 12/8/2026, 8:52:01 PM
-  (log) {
-  update_id: 308556485,
-  message: {
-    message_id: 74593,
-    from: {
-      id: 573611615,
-      is_bot: false,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      language_code: 'en'
-    },
-    chat: {
-      id: 573611615,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      type: 'private'
-    },
-    date: 1796743307,
-    forward_origin: {
-      type: 'channel',
-      chat: [Object],
-      message_id: 34,
-      date: 1652362511
-    },
-    forward_from_chat: {
-      id: -1001523752524,
-      title: 'Webseries Netflix/Amazon/Mx',
-      username: 'nikusummetAmazonprimenetflixMx',
-      type: 'channel'
-    },
-    forward_from_message_id: 34,
-    forward_date: 1652362511,
-    document: {
-      file_name: 'Agent.Carter.S02E10.480p.x264.mkv',
-      mime_type: 'video/x-matroska',
-      file_id: 'BQACAgQAAxkBAAEBIEBrF5sEECUvgJUNB2H7zSKJ1cqYdgACmhIAAmq0CFELo9Y6-0SG_j0E',
-      file_unique_id: 'AgADmhIAAmq0CFE',
-      file_size: 171346345
-    },
-    caption: 'Agent Carter\nS02 E10'
-  }
-}
-POST https://entertainmentsavebot.csvidyalaya1.workers.dev/telegram/webhook - Ok @ 12/8/2026, 8:52:17 PM
-  (log) {
-  update_id: 308556485,
-  message: {
-    message_id: 74593,
-    from: {
-      id: 573611615,
-      is_bot: false,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      language_code: 'en'
-    },
-    chat: {
-      id: 573611615,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      type: 'private'
-    },
-    date: 1796743307,
-    forward_origin: {
-      type: 'channel',
-      chat: [Object],
-      message_id: 34,
-      date: 1652362511
-    },
-    forward_from_chat: {
-      id: -1001523752524,
-      title: 'Webseries Netflix/Amazon/Mx',
-      username: 'nikusummetAmazonprimenetflixMx',
-      type: 'channel'
-    },
-    forward_from_message_id: 34,
-    forward_date: 1652362511,
-    document: {
-      file_name: 'Agent.Carter.S02E10.480p.x264.mkv',
-      mime_type: 'video/x-matroska',
-      file_id: 'BQACAgQAAxkBAAEBIEBrF5sEECUvgJUNB2H7zSKJ1cqYdgACmhIAAmq0CFELo9Y6-0SG_j0E',
-      file_unique_id: 'AgADmhIAAmq0CFE',
-      file_size: 171346345
-    },
-    caption: 'Agent Carter\nS02 E10'
-  }
-}
-POST https://entertainmentsavebot.csvidyalaya1.workers.dev/telegram/webhook - Ok @ 12/8/2026, 8:52:49 PM
-  (log) {
-  update_id: 308556485,
-  message: {
-    message_id: 74593,
-    from: {
-      id: 573611615,
-      is_bot: false,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      language_code: 'en'
-    },
-    chat: {
-      id: 573611615,
-      first_name: 'Kundal',
-      last_name: 'Kumar',
-      username: 'Funnygamer0',
-      type: 'private'
-    },
-    date: 1796743307,
-    forward_origin: {
-      type: 'channel',
-      chat: [Object],
-      message_id: 34,
-      date: 1652362511
-    },
-    forward_from_chat: {
-      id: -1001523752524,
-      title: 'Webseries Netflix/Amazon/Mx',
-      username: 'nikusummetAmazonprimenetflixMx',
-      type: 'channel'
-    },
-    forward_from_message_id: 34,
-    forward_date: 1652362511,
-    document: {
-      file_name: 'Agent.Carter.S02E10.480p.x264.mkv',
-      mime_type: 'video/x-matroska',
-      file_id: 'BQACAgQAAxkBAAEBIEBrF5sEECUvgJUNB2H7zSKJ1cqYdgACmhIAAmq0CFELo9Y6-0SG_j0E',
-      file_unique_id: 'AgADmhIAAmq0CFE',
-      file_size: 171346345
-    },
-    caption: 'Agent Carter\nS02 E10'
+    "date": 1796887331,
+    "text": "/add_to_series",
+    "entities": [
+      {
+        "offset": 0,
+        "length": 14,
+        "type": "bot_command"
+      }
+    ]
   }
 }
