@@ -31,7 +31,7 @@ app.get('/', (c) => {
 // Telegram webhook
 
 app.post('/telegram/webhook', async (c) => {
-  // ce = c;
+  // ce = c;  
   await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
   const update = await c.req.json()
   const message = update.message
@@ -58,7 +58,6 @@ console.log(`Received update: ${JSON.stringify(update)}`);
       // console.error(`Failed to copy message ${update.callback_query.data} to channel`);
       // console.log(`${JSON.stringify(copym)}`);
     }
-
   }
   if (update.message?.video || update.message?.audio || update.message?.document) {
     try {

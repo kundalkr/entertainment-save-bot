@@ -66,7 +66,7 @@ export async function sendMessageWithInlineKeyboard(BotToken: string, arrayOfBut
 export async function setMyCommands(BotToken: string) {
 
     await fetch(
-        `https://api.telegram.org/bot${BotToken}/sendMessage`,
+        `https://api.telegram.org/bot${BotToken}/setMyCommands`,
         {
             method: 'POST',
             headers: {
