@@ -121,8 +121,7 @@ export async function insertTheValue(env: Env, update: any) {
     }
 
     try {
-        await env.DB.prepare(`
-    INSERT INTO video_details (movie_id,file_size,duration,width,height,mime_type) VALUES (?,?,?,?,?,?)`).bind(movie_details.results[0].id, file_size, duration, width, height, mime_type).run();
+        await env.DB.prepare(`INSERT INTO video_details (movie_id,file_size,duration,width,height,mime_type) VALUES (?,?,?,?,?,?)`).bind(movie_details.results[0].id, file_size, duration, width, height, mime_type).run();
 
         await changeVideoCaption(env.TELEGRAM_BOT_TOKEN, `${message_id}`, `${name_remover(caption || file_name || "No caption")}`);
 

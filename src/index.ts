@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { copyMessage, handleCallbackQuery, sendMessage } from './telegram-utilities-functions/api-function'
+import { copyMessage, handleCallbackQuery, sendMessage, setMyCommands } from './telegram-utilities-functions/api-function'
 import { findTheMovieFromDatabase, insertTheValue } from './Database-functions/database-utilities-function'
 
 type Bindings = {
@@ -32,10 +32,10 @@ app.get('/', (c) => {
 
 app.post('/telegram/webhook', async (c) => {
   // ce = c;
-
+  await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
   const update = await c.req.json()
   const message = update.message
-
+console.log(`Received update: ${JSON.stringify(update)}`);
   if (update.my_chat_member) {
     await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
     return;
@@ -52,15 +52,13 @@ app.post('/telegram/webhook', async (c) => {
   if (update.callback_query) {
     await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
     const callBackQueryData = JSON.parse(update.callback_query.data);
-    console.log(`callback query data: ${callBackQueryData}`);
-    console.log(`callback query data : ${JSON.stringify(callBackQueryData)}`);
     const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
 
     if (copym.ok != true || !copym.result) {
       // console.error(`Failed to copy message ${update.callback_query.data} to channel`);
       // console.log(`${JSON.stringify(copym)}`);
     }
-    // console.log(`${update.callback_query.data} copied to channel`);
+
   }
   if (update.message?.video || update.message?.audio || update.message?.document) {
     try {
