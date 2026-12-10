@@ -13,8 +13,6 @@ export async function createNewSeries(c: Context, update: any, str: string) {
   inlineButtonArray.push(oneButton)
 
   await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chat_Id)
-
-  await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, [[{ text: `New Series Created: ${str}`, callback_data: `new_series_created` }]], "-1003782530865")
   return `New Series Created: ${str}`
 }
 
