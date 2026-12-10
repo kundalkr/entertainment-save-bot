@@ -59,29 +59,37 @@ export async function sendMessageWithInlineKeyboard(BotToken: string, arrayOfBut
     )
 }
 
-export async function setMyCommands(BotToken: string) {
+export async function setMyCommands(botToken: string) {
     try {
-        await fetch(
-            `https://api.telegram.org/bot${BotToken}/setMyCommands`,
+        const response = await fetch(
+            `https://api.telegram.org/bot${botToken}/setMyCommands`,
             {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-
                     commands: [
-                        { command: "add_To_Series", description: "enter all the details" }
+                        { command: "add_to_series", description: "enter all the details" }
                     ]
                 })
             }
+        );
 
-        )
-    }
-    catch (error) {
-        console.error(`Error setting bot commands : ${error}`);
+        const data:any = await response.json();
+
+        if (!data.ok) {
+            console.error(`Telegram API error: ${data.description}`);
+            return false;
+        }
+
+        return data.result; // true
+    } catch (error) {
+        console.error(`Network error setting bot commands: ${error}`);
+        return false;
     }
 }
+
 
 export async function deleteMessage(BotToken: string, chatId: string, message_id: number) {
     await fetch(
