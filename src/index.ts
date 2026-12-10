@@ -61,14 +61,16 @@ app.post('/telegram/webhook', async (c) => {
     if (update.callback_query.data === "new_series_created") {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New Series Created`);
       return;
+    } else {
+      const callBackQueryData = JSON.parse(update.callback_query.data);
+      const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
     }
-    const callBackQueryData = JSON.parse(update.callback_query.data);
-    const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
 
-    if (copym.ok != true || !copym.result) {
-      // console.error(`Failed to copy message ${update.callback_query.data} to channel`);
-      // console.log(`${JSON.stringify(copym)}`);
-    }
+
+    // if (copym.ok != true || !copym.result) {
+    // console.error(`Failed to copy message ${update.callback_query.data} to channel`);
+    // console.log(`${JSON.stringify(copym)}`);
+    // }
   }
 
   if (update.message?.video || update.message?.audio || update.message?.document) {
