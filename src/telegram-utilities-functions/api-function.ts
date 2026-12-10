@@ -64,7 +64,7 @@ export async function sendMessageWithInlineKeyboard(BotToken: string, arrayOfBut
 }
 
 export async function setMyCommands(BotToken: string) {
-
+try {
     await fetch(
         `https://api.telegram.org/bot${BotToken}/setMyCommands`, 
         {
@@ -79,7 +79,10 @@ export async function setMyCommands(BotToken: string) {
                 ]
             })
         }
-    )
+    )}
+    catch (error) {
+        console.error(`Error setting bot commands: ${error}`);
+    }   
 }
 
 
