@@ -55,6 +55,7 @@ app.post('/telegram/webhook', async (c) => {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
       return;
     }
+    return;
     // await findTheMovieFromDatabase(c, message.text)
   }
 
@@ -67,6 +68,7 @@ app.post('/telegram/webhook', async (c) => {
       const callBackQueryData = JSON.parse(update.callback_query.data);
       const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
     }
+    return;
   }
 
   if (update.message?.video || update.message?.audio || update.message?.document) {
