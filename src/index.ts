@@ -30,7 +30,7 @@ app.get('/', (c) => {
 
 // let ce: any;
 // Telegram webhook
-
+try{
 app.post('/telegram/webhook', async (c) => {
   // ce = c;  
   await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
@@ -78,7 +78,11 @@ app.post('/telegram/webhook', async (c) => {
   }
   return c.json({ ok: true })
 })
-
+}catch (error) {
+  console.error(`Error setting up webhook: ${error}`);
+  // Optionally, you can send a response indicating the error
+  // return c.json({ ok: false, error: 'Error setting up webhook' }, 500);
+}
 export default {
   fetch: app.fetch,
 
