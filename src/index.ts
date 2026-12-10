@@ -46,7 +46,7 @@ app.post('/telegram/webhook', async (c) => {
 
   if (message?.text) {
     if (`${message.text}`.includes("/add_to_series") && message?.entities[0].type == "bot_command") {
-      await createNewSeries(c, update, message.text)
+      await createNewSeries(c, update, `dsafdsfsd`);
       return;
     }
     if (`${message.text}`.includes("copyright infringement")) {
