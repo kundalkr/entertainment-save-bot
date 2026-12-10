@@ -59,7 +59,7 @@ app.post('/telegram/webhook', async (c) => {
   if (update.callback_query) {
     await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
     if (update.callback_query.data === "new_series_created") {
-      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New Series Created`);
+      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New uiui Series iiuoioi Created`);
       return;
     } else {
       const callBackQueryData = JSON.parse(update.callback_query.data);
