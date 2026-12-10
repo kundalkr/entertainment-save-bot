@@ -81,7 +81,7 @@ try {
         }
     )}
     catch (error) {
-        console.error(`Error setting bot commands: ${error}`);
+        console.error(`Error setting bot commands : ${error}`); 
     }   
 }
 
