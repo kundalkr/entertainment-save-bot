@@ -43,13 +43,12 @@ app.post('/telegram/webhook', async (c) => {
   }
   const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
 
-  if (message?.entities[0].type == "bot_command") {
-    await createNewSeries(c, update, message.text)
-    return;
-  }
 
   if (message?.text) {
-     if (`${message.text}`.includes("/add_to_series")) {}
+    if (`${message.text}`.includes("/add_to_series") && message?.entities[0].type == "bot_command") {
+      await createNewSeries(c, update, message.text)
+      return;
+    }
     if (`${message.text}`.includes("copyright infringement")) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
       return;
@@ -59,6 +58,10 @@ app.post('/telegram/webhook', async (c) => {
 
   if (update.callback_query) {
     await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
+    if (update.callback_query.data === "new_series_created") {
+      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New Series Created`);
+      return;
+    }
     const callBackQueryData = JSON.parse(update.callback_query.data);
     const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
 
