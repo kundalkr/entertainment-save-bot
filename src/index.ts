@@ -36,12 +36,18 @@ app.post('/telegram/webhook', async (c) => {
   await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
   const update = await c.req.json()
   const message = update.message
-console.log(`Received update: ${JSON.stringify(update)}`);
+  console.log(`Received update: ${JSON.stringify(update)}`);
   if (update.my_chat_member) {
-    await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);      
+    await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
     return;
   }
   const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
+  
+    if (message.entities[0].type === "bot_command") {
+    await createNewSeries(c, update, message.text)
+    return;
+  }
+  
   if (message?.text) {
     if (`${message.text}`.includes("copyright infringement")) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
@@ -50,10 +56,7 @@ console.log(`Received update: ${JSON.stringify(update)}`);
     await findTheMovieFromDatabase(c, message.text)
   }
 
-  if (message.entities[0].type === "bot_command") {
-     await createNewSeries(c, update, message.text)
-     return;
-  }
+
 
   if (update.callback_query) {
     await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
@@ -104,7 +107,7 @@ export default {
           message.retry({ delaySeconds: 15 });
           continue;
         }
-      } else {    
+      } else {
         message.ack();
       }
 
