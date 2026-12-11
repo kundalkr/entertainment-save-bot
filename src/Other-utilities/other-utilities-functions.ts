@@ -22,15 +22,17 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
         message_id: num.message_id, group_chat_id: num.group_chat_id
       })}`
     }]
-    const LastButton = [{
+
+    inlineButtonArray.push(oneButton)
+  
+  }
+      const LastButton = [{
       text: `Next Page`, callback_data: `${JSON.stringify({
         movie_name: name,
         page: page + 1
       })}`
     }]
-    inlineButtonArray.push(oneButton)
-    inlineButtonArray.push(LastButton)
-  }
+      inlineButtonArray.push(LastButton)
   await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid)
 }
 
