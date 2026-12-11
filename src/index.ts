@@ -3,6 +3,7 @@ import { copyMessage, handleCallbackQuery, sendMessage, setMyCommands } from './
 import { findTheMovieFromDatabase, insertTheValue } from './Database-functions/database-utilities-function'
 import { createNewSeries } from './inserting-series/creating-the-new-series'
 
+
 type Bindings = {
   TELEGRAM_BOT_TOKEN: string
   TELEGRAM_WEBHOOK_SECRET: string
@@ -36,14 +37,14 @@ try {
     await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
     const update = await c.req.json()
     const message = update.message;
-    console.log(`=================================================================`);
-    console.log(`Received update: ${JSON.stringify(update)}`);
-    console.log(`=================================================================`);
-      return c.json({ ok: true }, 200);
-    return;
+    // console.log(`=================================================================`);
+    // console.log(`Received update: ${JSON.stringify(update)}`);
+    // console.log(`=================================================================`);
+
+
     if (update.my_chat_member) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
-      return;
+      return c.json({ ok: true }, 200);
     }
 
     const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
@@ -51,28 +52,28 @@ try {
     if (message?.text) {
       if (`${message.text}`.includes("/add_to_series") && message?.entities[0].type == "bot_command") {
         await createNewSeries(c, update, `dsafdsfsd`);
-        return;
+        return c.json({ ok: true }, 200);
       }
       else if (`${message.text}`.includes("copyright infringement")) {
         await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
-        return;
+        return c.json({ ok: true }, 200);
       } else {
-        // await findTheMovieFromDatabase(c, message.text)
+        await findTheMovieFromDatabase(c, message.text);
       }
-      return;
-      // await findTheMovieFromDatabase(c, message.text)
+      return c.json({ ok: true }, 200);
+
     }
 
     if (update.callback_query) {
       await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
       if (update.callback_query.data === "new_series_created") {
         await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New uiui Series iiuoioi Created`);
-        return;
+        return c.json({ ok: true }, 200);
       } else {
         const callBackQueryData = JSON.parse(update.callback_query.data);
         const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
       }
-      return;
+      return c.json({ ok: true }, 200);
     }
 
     if (update.message?.video || update.message?.audio || update.message?.document) {
@@ -82,7 +83,7 @@ try {
         await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `${error}`);
       }
     }
-    return c.json({ ok: true })
+  return c.json({ ok: true }, 200);
   })
 } catch (error) {
   console.log(`ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp`);
