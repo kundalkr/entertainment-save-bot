@@ -140,7 +140,7 @@ export async function insertTheValue(env: Env, update: any) {
     };
 }
 
-export async function findTheMovieFromDatabase(c: Context, value: string,page: number = 1) {
+export async function findTheMovieFromDatabase(c: Context, value: string, page: number = 1) {
     const EXPIRATION_TTL = 3600;
     const update = await c.req.json()
     const message = update.message
@@ -150,10 +150,16 @@ export async function findTheMovieFromDatabase(c: Context, value: string,page: n
     const pageSize = 10;
     const offset = (page - 1) * pageSize;
 
-    const data = await c.env.entertainmentsavebot_kv_namespace.get(search, { type: 'json' });
+    const key = JSON.stringify({
+        movie_name: search,
+        page: page.toString()
+    });
+
+
+    const data = await c.env.entertainmentsavebot_kv_namespace.get(key, { type: 'json' });
 
     if (data) {
-        await searchAndSendToUser(c, data as any[], chat_Id, search,page);
+        await searchAndSendToUser(c, data as any[], chat_Id, search, page);
         return c.json(data)
     } else {
         try {
@@ -162,12 +168,12 @@ export async function findTheMovieFromDatabase(c: Context, value: string,page: n
 
             const r = c.json(result.results)
 
-            await searchAndSendToUser(c, result.results, chat_Id, search,page);
+            await searchAndSendToUser(c, result.results, chat_Id, search, page);
             if (result.results.length === 0) {
                 await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `No results found for: ${search}`);
                 return c.json({ message: `No results found for: ${search}` });
             } else {
-                await c.env.entertainmentsavebot_kv_namespace.put(`${search}`, `${JSON.stringify(result.results)}`, { expirationTtl: EXPIRATION_TTL });
+                await c.env.entertainmentsavebot_kv_namespace.put(key, `${JSON.stringify(result.results)}`, { expirationTtl: EXPIRATION_TTL });
             }
             return c.json(result.results)
 
