@@ -69,7 +69,7 @@ try {
         await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New uiui Series iiuoioi Created`);
         return c.json({ ok: true }, 200);
       } else {
-        if (`${callBackQueryData}`.includes("movie_name")) {
+        if (JSON.stringify(callBackQueryData).includes("movie_name")) {
           await findTheMovieFromDatabase(c, callBackQueryData.movie_name, callBackQueryData.page);
         } else {
           await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `Callback query data: ${callBackQueryData}`);
