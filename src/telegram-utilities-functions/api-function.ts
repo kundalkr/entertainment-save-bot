@@ -126,8 +126,6 @@ export async function changeVideoCaption(BotToken: string, message_id: string, c
             })
         }
     )
-
-
 }
 
 export async function handleCallbackQuery(BotToken: string, callback: any) {

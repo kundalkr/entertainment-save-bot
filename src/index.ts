@@ -30,67 +30,67 @@ app.get('/', (c) => {
 
 // let ce: any;
 // Telegram webhook
-try{
-app.post('/telegram/webhook', async (c) => {
-  // ce = c;  
-  await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
-  const update = await c.req.json()
-  const message = update.message;
-  console.log(`=================================================================`);
-  console.log(`Received update: ${JSON.stringify(update)}`);
-  console.log(`=================================================================`);
-  return;
-  if (update.my_chat_member) {
-    await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
+try {
+  app.post('/telegram/webhook', async (c) => {
+    // ce = c;  
+    await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
+    const update = await c.req.json()
+    const message = update.message;
+    console.log(`=================================================================`);
+    console.log(`Received update: ${JSON.stringify(update)}`);
+    console.log(`=================================================================`);
+      return c.json({ ok: true }, 200);
     return;
-  }
-
-  const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
-
-  if (message?.text) {
-    if (`${message.text}`.includes("/add_to_series") && message?.entities[0].type == "bot_command") {
-      await createNewSeries(c, update, `dsafdsfsd`);
+    if (update.my_chat_member) {
+      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
       return;
     }
-    else if (`${message.text}`.includes("copyright infringement")) {
-      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
+
+    const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
+
+    if (message?.text) {
+      if (`${message.text}`.includes("/add_to_series") && message?.entities[0].type == "bot_command") {
+        await createNewSeries(c, update, `dsafdsfsd`);
+        return;
+      }
+      else if (`${message.text}`.includes("copyright infringement")) {
+        await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
+        return;
+      } else {
+        // await findTheMovieFromDatabase(c, message.text)
+      }
       return;
-    }else {
       // await findTheMovieFromDatabase(c, message.text)
     }
-    return;
-    // await findTheMovieFromDatabase(c, message.text)
-  }
 
-  if (update.callback_query) {
-    await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
-    if (update.callback_query.data === "new_series_created") {
-      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New uiui Series iiuoioi Created`);
+    if (update.callback_query) {
+      await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
+      if (update.callback_query.data === "new_series_created") {
+        await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New uiui Series iiuoioi Created`);
+        return;
+      } else {
+        const callBackQueryData = JSON.parse(update.callback_query.data);
+        const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
+      }
       return;
-    } else {
-      const callBackQueryData = JSON.parse(update.callback_query.data);
-      const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
     }
-    return;
-  }
 
-  if (update.message?.video || update.message?.audio || update.message?.document) {
-    try {
-      await c.env.telegrammsgcopyqueue.send(update);
-    } catch (error) {
-      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `${error}`);
+    if (update.message?.video || update.message?.audio || update.message?.document) {
+      try {
+        await c.env.telegrammsgcopyqueue.send(update);
+      } catch (error) {
+        await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `${error}`);
+      }
     }
-  }
-  return c.json({ ok: true })
-})
-}catch (error) {
+    return c.json({ ok: true })
+  })
+} catch (error) {
   console.log(`ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp`);
   console.error(`Error setting up webhook: ${error}`);
   console.log(`Error setting up webhook: ${error instanceof Error ? error.message : String(error)}`);
-  // Optionally, you can send a response indicating the error
-  // return c.json({ ok: false, error: 'Error setting up webhook' }, 500);
-    console.log(`ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp`);
+  console.log(`ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp`);
 }
+
 export default {
   fetch: app.fetch,
 
