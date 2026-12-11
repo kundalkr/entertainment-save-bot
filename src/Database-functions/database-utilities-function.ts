@@ -145,7 +145,7 @@ export async function findTheMovieFromDatabase(c: Context, value: string, page: 
     const update = await c.req.json()
     const message = update.message
 
-    const chat_Id = message.chat.id || update.message ? update.message.from.id : update.callback_query.from.id;
+    const chat_Id = update.message ? update.message.from.id : update.callback_query.from.id;
     const search = value.toLowerCase()
     const pageSize = 10;
     const offset = (page - 1) * pageSize;
