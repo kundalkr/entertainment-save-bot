@@ -91,3 +91,27 @@
     ]
   }
 }
+
+{
+  "update_id": 308558861,
+  "message": {
+    "message_id": 79532,
+    "from": {
+      "id": 573611615,
+      "is_bot": false,
+      "first_name": "Kundal",
+      "last_name": "Kumar",
+      "username": "Funnygamer0",
+      "language_code": "en"
+    },
+    "chat": {
+      "id": 573611615,
+      "first_name": "Kundal",
+      "last_name": "Kumar",
+      "username": "Funnygamer0",
+      "type": "private"
+    },
+    "date": 1796989062,
+    "text": "Hi"
+  }
+}
