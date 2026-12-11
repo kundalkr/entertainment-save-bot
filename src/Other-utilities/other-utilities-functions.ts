@@ -14,16 +14,22 @@ function formatFileName(str: string): string {
   return str.slice(0, lastDot).replace(/[._]/g, " ") + str.slice(lastDot);
 }
 
-export async function searchAndSendToUser(c: Context, data: arrayobject[], chatid: string) {
+export async function searchAndSendToUser(c: Context, data: arrayobject[], chatid: string, name: string,page: number = 1) {
   const inlineButtonArray: object[] = []
   for (const num of data) {
-    // const oneButton = [{ text: `${num.caption}`, callback_data: `${num.message_id}` }]
     const oneButton = [{
       text: `${num.caption === "no caption" ? num.file_name : num.caption}`, callback_data: `${JSON.stringify({
         message_id: num.message_id, group_chat_id: num.group_chat_id
       })}`
     }]
+    const LastButton = [{
+      text: `Next Page`, callback_data: `${JSON.stringify({
+        movie_name: name,
+        page: page + 1
+      })}`
+    }]
     inlineButtonArray.push(oneButton)
+    inlineButtonArray.push(LastButton)
   }
   await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid)
 }
@@ -32,3 +38,7 @@ export function name_remover(movie_name: string) {
   const name = formatFileName(movie_name);
   return name.replace(/@Graduate_Movies|@Latest_Movies_Reborn|@Graduate_Request|@SBANIME|@SupplyGang30|@Jay_TvMediaa|@MovieBazarClub/g, "").trim().replace(/\s+/g, " ");
 }
+
+
+
+

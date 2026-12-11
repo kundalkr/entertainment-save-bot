@@ -140,28 +140,29 @@ export async function insertTheValue(env: Env, update: any) {
     };
 }
 
-export async function findTheMovieFromDatabase(c: Context, value: string) {
+export async function findTheMovieFromDatabase(c: Context, value: string,page: number = 1) {
     const EXPIRATION_TTL = 3600;
     const update = await c.req.json()
     const message = update.message
 
     const chat_Id = message.chat.id
     const search = value.toLowerCase()
+    const pageSize = 10;
+    const offset = (page - 1) * pageSize;
 
     const data = await c.env.entertainmentsavebot_kv_namespace.get(search, { type: 'json' });
 
     if (data) {
-        await searchAndSendToUser(c, data as any[], chat_Id);
+        await searchAndSendToUser(c, data as any[], chat_Id, search,page);
         return c.json(data)
     } else {
-        // const result = await c.env.DB.prepare(`SELECT message_id, file_name, caption FROM movies WHERE LOWER(file_name) LIKE ? OR LOWER(caption) LIKE ?`).bind(`%${search}%`, `%${search}%`).all()
         try {
-            const result = await c.env.DB.prepare(`SELECT md.message_id,md.group_chat_id, m.file_name,m.caption FROM movie AS m INNER JOIN message_detail AS md ON m.id = md.movie_id WHERE LOWER(m.file_name) LIKE ? OR LOWER(m.caption) LIKE ? Limit 10;`).bind(`%${search}%`, `%${search}%`).all()
+            const result = await c.env.DB.prepare(`SELECT md.message_id,md.group_chat_id, m.file_name,m.caption FROM movie AS m INNER JOIN message_detail AS md ON m.id = md.movie_id WHERE LOWER(m.file_name) LIKE ? OR LOWER(m.caption) LIKE ? Limit 10 OFFSET ?;`).bind(`%${search}%`, `%${search}%`, offset).all()
 
 
             const r = c.json(result.results)
 
-            await searchAndSendToUser(c, result.results, chat_Id);
+            await searchAndSendToUser(c, result.results, chat_Id, search,page);
             if (result.results.length === 0) {
                 await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chat_Id, `No results found for: ${search}`);
                 return c.json({ message: `No results found for: ${search}` });
@@ -180,3 +181,8 @@ export async function findTheMovieFromDatabase(c: Context, value: string) {
 
     }
 }
+
+
+
+
+
