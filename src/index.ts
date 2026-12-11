@@ -36,9 +36,9 @@ app.post('/telegram/webhook', async (c) => {
   await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
   const update = await c.req.json()
   const message = update.message
-  // console.log(`=================================================================`);
-  // console.log(`Received update: ${JSON.stringify(update)}`);
-  // console.log(`=================================================================`);
+  console.log(`=================================================================`);
+  console.log(`Received update: ${JSON.stringify(update)}`);
+  console.log(`=================================================================`);
   if (update.my_chat_member) {
     await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
     return;
@@ -55,7 +55,7 @@ app.post('/telegram/webhook', async (c) => {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
       return;
     }else {
-      await findTheMovieFromDatabase(c, message.text)
+      // await findTheMovieFromDatabase(c, message.text)
     }
     return;
     // await findTheMovieFromDatabase(c, message.text)
