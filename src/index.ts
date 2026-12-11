@@ -3,7 +3,6 @@ import { copyMessage, handleCallbackQuery, sendMessage, setMyCommands } from './
 import { findTheMovieFromDatabase, insertTheValue } from './Database-functions/database-utilities-function'
 import { createNewSeries } from './inserting-series/creating-the-new-series'
 
-
 type Bindings = {
   TELEGRAM_BOT_TOKEN: string
   TELEGRAM_WEBHOOK_SECRET: string
@@ -37,10 +36,10 @@ try {
     await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
     const update = await c.req.json()
     const message = update.message;
-    // console.log(`=================================================================`);
-    // console.log(`Received update: ${JSON.stringify(update)}`);
-    // console.log(`=================================================================`);
 
+    // console.log(`=================================================================`);
+    console.log(`Received update: ${JSON.stringify(update)}`);
+    // console.log(`=================================================================`);
 
     if (update.my_chat_member) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
@@ -61,7 +60,6 @@ try {
         await findTheMovieFromDatabase(c, message.text);
       }
       return c.json({ ok: true }, 200);
-
     }
 
     if (update.callback_query) {
