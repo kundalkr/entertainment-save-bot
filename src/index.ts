@@ -38,7 +38,7 @@ try {
     const message = update.message;
 
 
-    console.log(`Received update: ${JSON.stringify(update)}`);
+    // console.log(`Received update: ${JSON.stringify(update)}`);
 
 
     if (update.my_chat_member) {
