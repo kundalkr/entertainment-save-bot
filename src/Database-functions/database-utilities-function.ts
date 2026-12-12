@@ -143,7 +143,7 @@ export async function insertTheValue(env: Env, update: any) {
 export async function findTheMovieFromDatabase(c: Context, value: string, page: number = 1) {
     const EXPIRATION_TTL = 3600;
     const update = await c.req.json()
-    const message = update.message
+    // const message = update.message
 
     const chat_Id = update.message ? update.message.from.id : update.callback_query.from.id;
     const search = value.toLowerCase()
