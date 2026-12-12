@@ -73,11 +73,13 @@ try {
           await findTheMovieFromDatabase(c, callBackQueryData.movie_name, callBackQueryData.page);
           return c.json({ ok: true }, 200);
         } else {
-          await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `Callback query data: ${callBackQueryData}`);
+          const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
         }
+      } else {
+        await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `Callback query data: ${JSON.stringify(callBackQueryData)}`);
       }
-      
-      const copym = await copyMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, callBackQueryData.group_chat_id, callBackQueryData.message_id);
+
+
 
       return c.json({ ok: true }, 200);
     }
