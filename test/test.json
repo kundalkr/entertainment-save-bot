@@ -115,3 +115,54 @@
     "text": "Hi"
   }
 }
+
+{
+  "update_id": 308559293,
+  "callback_query": {
+    "id": "2463643129783373887",
+    "from": {
+      "id": 573611615,
+      "is_bot": false,
+      "first_name": "Kundal",
+      "last_name": "Kumar",
+      "username": "Funnygamer0",
+      "language_code": "en"
+    },
+    "message": {
+      "message_id": 80277,
+      "from": {
+        "id": 8387146418,
+        "is_bot": true,
+        "first_name": "Entertainment Save Bot",
+        "username": "entertainmentsavebot"
+      },
+      "chat": {
+        "id": 573611615,
+        "first_name": "Kundal",
+        "last_name": "Kumar",
+        "username": "Funnygamer0",
+        "type": "private"
+      },
+      "date": 1797051540,
+      "text": "for testing purpose",
+      "reply_markup": {
+        "inline_keyboard": [
+          [
+            {
+              "text": "Chicago Med S03E04 Naughty or Nice 720p WEBRip 2CH x265 HEVC PSA.mkv",
+              "callback_data": "{\"message_id\":24633,\"group_chat_id\":-1003782530865}"
+            }
+          ],
+          [
+            {
+              "text": "Next Page",
+              "callback_data": "{\"movie_name\":\"nice\",\"page\":2}"
+            }
+          ]
+        ]
+      }
+    },
+    "chat_instance": "-6071168309625588708",
+    "data": "{\"movie_name\":\"nice\",\"page\":2}"
+  }
+}

@@ -59,18 +59,19 @@ export async function sendMessageWithInlineKeyboard(BotToken: string, arrayOfBut
     )
 }
 
-export async function editInlineKeyboard(BotToken: string, arrayOfButton: object[], chatId: string) {
+export async function editInlineKeyboard(BotToken: string, arrayOfButton: object[], chatId: string, messageId: string) {
 
     await fetch(
-        `https://api.telegram.org/bot${BotToken}/sendMessage`,
+        `https://api.telegram.org/bot${BotToken}/editMessageText`,
         {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
+                message_id: messageId,
                 chat_id: chatId,
-                text: `for testing purpose`,
+                text: `page updated`,
                 reply_markup: {
                     inline_keyboard: arrayOfButton
                 },

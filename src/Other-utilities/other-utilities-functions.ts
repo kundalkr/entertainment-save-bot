@@ -1,5 +1,5 @@
 import { Context } from 'hono';
-import { sendMessageWithInlineKeyboard } from '../telegram-utilities-functions/api-function';
+import { sendMessageWithInlineKeyboard , editInlineKeyboard} from '../telegram-utilities-functions/api-function';
 
 type arrayobject = {
   message_id: number;
@@ -17,7 +17,9 @@ function formatFileName(str: string): string {
   return str.slice(0, lastDot).replace(/[._]/g, " ") + str.slice(lastDot);
 }
 
-export async function searchAndSendToUser(c: Context, data: arrayobject[], chatid: string, name: string,page: number = 1) {
+export async function searchAndSendToUser(c: Context, data: arrayobject[], chatid: string, name: string, page: number = 1) {
+   const update = await c.req.json()
+
   const inlineButtonArray: object[] = []
   for (const num of data) {
     const oneButton = [{
@@ -25,18 +27,31 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
         message_id: num.message_id, group_chat_id: num.group_chat_id
       })}`
     }]
-
     inlineButtonArray.push(oneButton)
-  
   }
-      const LastButton = [{
-      text: `Next Page`, callback_data: `${JSON.stringify({
-        movie_name: name,
-        page: page + 1
-      })}`
-    }]
-      inlineButtonArray.push(LastButton)
-  await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid)
+
+  const lastButton = page > 1 ? [{
+    text: `Next Page`, callback_data: `${JSON.stringify({
+      movie_name: name,
+      page: page + 1
+    })}`
+  }, {
+    text: `Previous Page`, callback_data: `${JSON.stringify({
+      movie_name: name,
+      page: page - 1
+    })}`
+  }
+  ] : [{
+    text: `Next Page`, callback_data: `${JSON.stringify({
+      movie_name: name,
+      page: page + 1
+    })}`
+  }]
+
+
+  inlineButtonArray.push(lastButton)
+
+page < 1 ?  await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid) : await editInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid, update.callback_query?.message?.message_id || 1)
 }
 
 export function name_remover(movie_name: string) {
