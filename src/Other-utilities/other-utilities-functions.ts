@@ -1,5 +1,5 @@
 import { Context } from 'hono';
-import { sendMessageWithInlineKeyboard , editInlineKeyboard} from '../telegram-utilities-functions/api-function';
+import { sendMessageWithInlineKeyboard, editInlineKeyboard } from '../telegram-utilities-functions/api-function';
 
 type arrayobject = {
   message_id: number;
@@ -18,7 +18,7 @@ function formatFileName(str: string): string {
 }
 
 export async function searchAndSendToUser(c: Context, data: arrayobject[], chatid: string, name: string, page: number = 1) {
-   const update = await c.req.json()
+  const update = await c.req.json()
 
   const inlineButtonArray: object[] = []
   for (const num of data) {
@@ -31,16 +31,22 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
   }
 
   const lastButton = page > 1 ? [{
-    text: `Next Page`, callback_data: `${JSON.stringify({
-      movie_name: name,
-      page: page + 1
-    })}`
-  }, {
     text: `Previous Page`, callback_data: `${JSON.stringify({
       movie_name: name,
       page: page - 1
     })}`
-  }
+  },
+  
+  ...(data.length>=10 ? [  {
+    text: `Next Page`, callback_data: `${JSON.stringify({
+      movie_name: name,
+      page: page + 1
+    })}`
+  }] : [])
+  
+  
+  
+
   ] : [{
     text: `Next Page`, callback_data: `${JSON.stringify({
       movie_name: name,
@@ -51,7 +57,7 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
 
   inlineButtonArray.push(lastButton)
 
-page <= 1 ?  await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid) : await editInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid, update.callback_query?.message?.message_id || 1)
+  page <= 1 ? await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid) : await editInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid, update.callback_query?.message?.message_id || 1)
 }
 
 export function name_remover(movie_name: string) {

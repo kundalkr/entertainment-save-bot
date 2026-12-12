@@ -50,7 +50,7 @@ export async function sendMessageWithInlineKeyboard(BotToken: string, arrayOfBut
             },
             body: JSON.stringify({
                 chat_id: chatId,
-                text: `for testing purpose`,
+                text: `your search results are here`,
                 reply_markup: {
                     inline_keyboard: arrayOfButton
                 },
