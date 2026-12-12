@@ -51,7 +51,7 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
 
   inlineButtonArray.push(lastButton)
 
-page < 1 ?  await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid) : await editInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid, update.callback_query?.message?.message_id || 1)
+page <= 1 ?  await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid) : await editInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid, update.callback_query?.message?.message_id || 1)
 }
 
 export function name_remover(movie_name: string) {

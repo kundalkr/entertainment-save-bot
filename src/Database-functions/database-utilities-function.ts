@@ -131,8 +131,6 @@ export async function insertTheValue(env: Env, update: any) {
         await sendMessage(env.TELEGRAM_BOT_TOKEN, "573611615", `${msg}`);
         throw err; // some other error
     }
-
-
     return {
         success: true,
         error: "data inserted successfully",
@@ -154,7 +152,6 @@ export async function findTheMovieFromDatabase(c: Context, value: string, page: 
         movie_name: search,
         page: page.toString()
     });
-
 
     const data = await c.env.entertainmentsavebot_kv_namespace.get(key, { type: 'json' });
 
