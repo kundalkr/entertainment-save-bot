@@ -50,9 +50,8 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
     })}`
   }]
 
-
   inlineButtonArray.push(lastButton)
-
+  
   if (update.callback_query?.message) {
     await editInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid, update.callback_query.message.message_id)
   } else { await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid) }
