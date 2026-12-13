@@ -54,14 +54,11 @@
 // }
 {
 	"previews": {
-		"$schema": "node_modules/wrangler/config-schema.json",
-		"name": "entertainmentsavebot",
-		"main": "src/index.ts",
-		"compatibility_date": "2026-10-23",
+	
 		"observability": {
 			"enabled": true
 		},
-		"upload_source_maps": true,
+
 		"r2_buckets": [
 			{
 				"bucket_name": "telegram-responses",
