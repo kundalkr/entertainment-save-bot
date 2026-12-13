@@ -8,9 +8,6 @@ type arrayobject = {
   group_chat_id: string;
 };
 
-
-
-
 function formatFileName(str: string): string {
   const lastDot = str.lastIndexOf(".");
   if (lastDot === -1) return str.replace(/[._]/g, " ");
@@ -35,7 +32,7 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
       movie_name: name,
       page: page - 1
     })}`
-   },
+  },
 
   ...(data.length >= 10 ? [{
     text: `Next Page`, callback_data: `${JSON.stringify({
@@ -43,14 +40,14 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
       page: page + 1
     })}`
   }] : [])
-  ] : [   
+  ] : [
     ...(data.length >= 10 ? [{
-    text: `Next Page`, callback_data: `${JSON.stringify({
-      movie_name: name,
-      page: page + 1
-    })}`
-  }] : [])
-       ]
+      text: `Next Page`, callback_data: `${JSON.stringify({
+        movie_name: name,
+        page: page + 1
+      })}`
+    }] : [])
+  ]
 
   inlineButtonArray.push(lastButton)
 
