@@ -38,8 +38,6 @@ try {
     const update = await c.req.json()
     const message = update.message;
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
-    console.log(`Received update: ${JSON.stringify(update)}`);
-          return c.json({ ok: true }, 200);
 
     if (update.my_chat_member) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
@@ -81,7 +79,7 @@ try {
       await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
       const callBackQueryData = JSON.parse(update.callback_query.data);
       if (callBackQueryData) {
-        if (json.stringify(callBackQueryData).includes("new_series_created")) {
+        if (JSON.stringify(callBackQueryData).includes("new_series_created")) {
           await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New uiui Series iiuoioi Created`);
           return c.json({ ok: true }, 200);
         } else if (JSON.stringify(callBackQueryData).includes("movie_name")) {
@@ -93,9 +91,6 @@ try {
       } else {
         await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `Callback query data: ${JSON.stringify(callBackQueryData)}`);
       }
-
-
-
       return c.json({ ok: true }, 200);
     }
 
