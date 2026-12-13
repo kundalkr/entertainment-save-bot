@@ -10,8 +10,7 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
-	,
+	"upload_source_maps": true,
 	"r2_buckets": [
 		{
 			"bucket_name": "telegram-responses",
@@ -50,53 +49,46 @@
 				"dead_letter_queue": "telegrammsgcopyqueue-dlq",
 			}
 		]
+	},
+	"previews": {
+		"r2_buckets": [
+			{
+				"bucket_name": "telegram-responses",
+				"binding": "telegram_responses",
+				"remote": true
+			}
+		],
+		"d1_databases": [
+			{
+				"binding": "DB",
+				"database_name": "entertainmentsavebot",
+				"database_id": "44c864a6-95a3-46b4-988d-7c0ef29e0dc7"
+			}
+		],
+		"kv_namespaces": [
+			{
+				"binding": "entertainmentsavebot_kv_namespace",
+				"id": "0e52f49f962f4d2b931f68ee153d35fb",
+				"remote": true
+			}
+		],
+		"queues": {
+			"producers": [
+				{
+					"queue": "telegrammsgcopyqueue",
+					"binding": "telegrammsgcopyqueue"
+				}
+			],
+			"consumers": [
+				{
+					"queue": "telegrammsgcopyqueue",
+					"max_batch_size": 1,
+					"max_batch_timeout": 3,
+					"max_retries": 10,
+					"max_concurrency": 1,
+					"dead_letter_queue": "telegrammsgcopyqueue-dlq",
+				}
+			]
+		}
 	}
 }
-// {
-// 	"previews": {
-	
-// 		"observability": {
-// 			"enabled": true
-// 		},
-
-// 		"r2_buckets": [
-// 			{
-// 				"bucket_name": "telegram-responses",
-// 				"binding": "telegram_responses",
-// 				"remote": true
-// 			}
-// 		],
-// 		"d1_databases": [
-// 			{
-// 				"binding": "DB",
-// 				"database_name": "entertainmentsavebot",
-// 				"database_id": "44c864a6-95a3-46b4-988d-7c0ef29e0dc7"
-// 			}
-// 		],
-// 		"kv_namespaces": [
-// 			{
-// 				"binding": "entertainmentsavebot_kv_namespace",
-// 				"id": "0e52f49f962f4d2b931f68ee153d35fb",
-// 				"remote": true
-// 			}
-// 		],
-// 		"queues": {
-// 			"producers": [
-// 				{
-// 					"queue": "telegrammsgcopyqueue",
-// 					"binding": "telegrammsgcopyqueue"
-// 				}
-// 			],
-// 			"consumers": [
-// 				{
-// 					"queue": "telegrammsgcopyqueue",
-// 					"max_batch_size": 1,
-// 					"max_batch_timeout": 3,
-// 					"max_retries": 10,
-// 					"max_concurrency": 1,
-// 					"dead_letter_queue": "telegrammsgcopyqueue-dlq"
-// 				}
-// 			]
-// 		}
-// 	}
-// }
