@@ -37,7 +37,7 @@ try {
     await setMyCommands(c.env.TELEGRAM_BOT_TOKEN);
     const update = await c.req.json()
     const message = update.message;
-
+      await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
     console.log(`Received update: ${JSON.stringify(update)}`);
           return c.json({ ok: true }, 200);
 
