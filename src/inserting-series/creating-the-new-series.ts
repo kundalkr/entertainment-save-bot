@@ -7,7 +7,7 @@ export async function createNewSeries(c: Context, update: any, str: string) {
   const chat_Id = message.chat.id || "no chat id";
   
   const oneButton = [{
-    text: `create new series`, switch_inline_query_current_chat: `enter the name:`,callback_data: `new_series_created`
+    text: `create new series`, switch_inline_query_current_chat: `enter the name:`
   }]
 
   inlineButtonArray.push(oneButton)
