@@ -35,7 +35,7 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
       movie_name: name,
       page: page - 1
     })}`
-  },
+   },
 
   ...(data.length >= 10 ? [{
     text: `Next Page`, callback_data: `${JSON.stringify({
@@ -43,20 +43,20 @@ export async function searchAndSendToUser(c: Context, data: arrayobject[], chati
       page: page + 1
     })}`
   }] : [])
-  ] : [{
+  ] : [   
+    ...(data.length >= 10 ? [{
     text: `Next Page`, callback_data: `${JSON.stringify({
       movie_name: name,
       page: page + 1
     })}`
-  }]
+  }] : [])
+       ]
 
   inlineButtonArray.push(lastButton)
-  
+
   if (update.callback_query?.message) {
     await editInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid, update.callback_query.message.message_id)
   } else { await sendMessageWithInlineKeyboard(c.env.TELEGRAM_BOT_TOKEN, inlineButtonArray, chatid) }
-
-
 }
 
 export function name_remover(movie_name: string) {
