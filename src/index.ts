@@ -57,15 +57,12 @@ try {
         await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
         return c.json({ ok: true }, 200);
       } else {
-        await findTheMovieFromDatabase(c, update.message.text);
+        // await findTheMovieFromDatabase(c, update.message.text);
       }
       return c.json({ ok: true }, 200);
 
 
     }
-
-
-
     if (message?.text) {
       if (`${message.text}`.includes("/add_to_series") && message?.entities[0].type == "bot_command") {
         await createNewSeries(c, update, `dsafdsfsd`);
