@@ -38,7 +38,7 @@ try {
     const update = await c.req.json()
     const message = update.message;
 
-console.log(`Received update: ${JSON.stringify(update)}`);
+    console.log(`Received update: ${JSON.stringify(update)}`);
 
     if (update.my_chat_member) {
       await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `My Chat Member: ${JSON.stringify(update)}`);
@@ -46,6 +46,24 @@ console.log(`Received update: ${JSON.stringify(update)}`);
     }
 
     const chatId = update.message ? update.message.from.id : update.callback_query.from.id;
+
+    if (update.message?.text) {
+      if (`${update.message.text}`.includes("/add_to_series") && update.message?.entities[0].type == "bot_command") {
+        await createNewSeries(c, update, `dsafdsfsd`);
+        return c.json({ ok: true }, 200);
+      }
+      else if (`${update.message.text}`.includes("copyright infringement")) {
+        await sendMessage(c.env.TELEGRAM_BOT_TOKEN, "573611615", `copyright things`);
+        return c.json({ ok: true }, 200);
+      } else {
+        await findTheMovieFromDatabase(c, update.message.text);
+      }
+      return c.json({ ok: true }, 200);
+
+
+    }
+
+
 
     if (message?.text) {
       if (`${message.text}`.includes("/add_to_series") && message?.entities[0].type == "bot_command") {
