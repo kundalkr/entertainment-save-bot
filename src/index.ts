@@ -83,7 +83,7 @@ try {
       await handleCallbackQuery(c.env.TELEGRAM_BOT_TOKEN, update.callback_query);
       const callBackQueryData = JSON.parse(update.callback_query.data);
       if (callBackQueryData) {
-        if (callBackQueryData === "new_series_created") {
+        if (json.stringify(callBackQueryData).includes("new_series_created")) {
           await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `New uiui Series iiuoioi Created`);
           return c.json({ ok: true }, 200);
         } else if (JSON.stringify(callBackQueryData).includes("movie_name")) {
