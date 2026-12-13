@@ -78,9 +78,6 @@ try {
       } else {
         await sendMessage(c.env.TELEGRAM_BOT_TOKEN, chatId, `Callback query data: ${JSON.stringify(callBackQueryData)}`);
       }
-
-
-
       return c.json({ ok: true }, 200);
     }
 

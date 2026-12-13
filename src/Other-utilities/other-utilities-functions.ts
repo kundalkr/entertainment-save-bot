@@ -8,9 +8,13 @@ type arrayobject = {
   group_chat_id: string;
 };
 
-function formatFileName(str: string): string {
+function formatFileName(str?: string | null): string {
+  if (!str) return "";
+
   const lastDot = str.lastIndexOf(".");
+
   if (lastDot === -1) return str.replace(/[._]/g, " ");
+
   return str.slice(0, lastDot).replace(/[._]/g, " ") + str.slice(lastDot);
 }
 
