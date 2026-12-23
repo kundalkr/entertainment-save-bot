@@ -132,9 +132,9 @@ export async function deleteMessage(BotToken: string, chatId: string, message_id
     )
 }
 
-export async function changeVideoCaption(BotToken: string, message_id: string, caption: string) {
+export async function changeVideoCaption(BotToken: string, chat_id:string, message_id: string, caption: string) {
 
-    const chatId = "-1003782530865";
+  
 
     await fetch(
         `https://api.telegram.org/bot${BotToken}/editMessageCaption`,
@@ -144,7 +144,7 @@ export async function changeVideoCaption(BotToken: string, message_id: string, c
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                chat_id: chatId,
+                chat_id: chat_id,
                 message_id: `${message_id}`,
                 caption: `${caption}`
 
