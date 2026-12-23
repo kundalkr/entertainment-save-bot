@@ -6,7 +6,6 @@ import { Env } from '../index';
 export async function insertTheValue(env: Env, update: any) {
     // const update = await c.req.json()
     const message = update.message
-
     const chat_Id = message.chat.id || "no chat id"
     const username = message.chat.username || "no username"
     const first_name = message.chat.first_name || "no first name"
