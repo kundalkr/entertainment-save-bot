@@ -182,8 +182,3 @@ export async function findTheMovieFromDatabase(c: Context, value: string, page: 
 
     }
 }
-
-
-
-
-
